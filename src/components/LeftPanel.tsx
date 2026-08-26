@@ -15,7 +15,7 @@ export default function LeftPanel({ dark, onToggle }: Props) {
       <div className="card card-top">
         <h1 className="name">Tiffany<br />Ho</h1>
         <StatusBar dark={dark} onToggle={onToggle} />
-        <p className="philosophy-label">Philosophy</p>
+        <p className="philosophy-label">about me</p>
         <Typewriter />
         <ExperienceMarquee />
       </div>

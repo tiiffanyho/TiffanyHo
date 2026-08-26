@@ -1,5 +1,6 @@
 @import './styles/tokens.css';
 @import './styles/components.css';
+@import './styles/terminal.css';
 
 /* ── theme toggle inside status bar ── */
 .status-theme-btn {
@@ -42,10 +43,33 @@ body {
 #root {
   height: 100dvh;
   overflow: hidden;
+}
+
+.site-shell {
+  height: 100%;
   display: flex;
   align-items: stretch;
   padding: var(--gap) 24px var(--gap) var(--gap);
   gap: 0;
+}
+
+.landing-terminal-overlay {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-status-bg);
+  padding: 24px;
+}
+
+.landing-terminal-window {
+  width: 100%;
+  max-width: 640px;
+}
+
+.landing-terminal-body {
+  height: 340px;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -378,6 +402,12 @@ body {
 
 .tab:hover  .tab-label { color: var(--color-black); }
 .tab.active .tab-label { color: var(--color-black); }
+
+.tab-terminal {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+}
+.tab-terminal .tab-label { font-family: var(--font-terminal); }
 
 /* ─────────────────────────────────────────────────────────────
    TAB CONTENT

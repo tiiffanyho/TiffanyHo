@@ -1,26 +1,13 @@
-import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Home from './tabs/Home'
 import Experience from './tabs/Experience'
 import Projects from './tabs/Projects'
-import Memories from './tabs/Memories'
-import Vision from './tabs/Vision'
 
 const TABS = [
   { id: 'home',       label: 'Home' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects',   label: 'Projects' },
-  { id: 'memories',   label: 'Memories' },
-  { id: 'vision',     label: 'Vision' },
 ]
-
-const COMPONENTS: Record<string, React.ReactNode> = {
-  home:       <Home />,
-  experience: <Experience />,
-  projects:   <Projects />,
-  memories:   <Memories />,
-  vision:     <Vision />,
-}
 
 const pageFlipVariants = {
   enter:  (dir: number) => ({ rotateY: dir > 0 ? 70 : -70, opacity: 0, scale: 0.94 }),
@@ -28,18 +15,20 @@ const pageFlipVariants = {
   exit:   (dir: number) => ({ rotateY: dir > 0 ? -70 : 70, opacity: 0, scale: 0.94 }),
 }
 
-export default function RightPanel() {
-  const [activeTab, setActiveTab] = useState('home')
-  const [direction, setDirection] = useState(0)
+const COMPONENTS: Record<string, React.ReactNode> = {
+  home:       <Home />,
+  experience: <Experience />,
+  projects:   <Projects />,
+}
 
-  function switchTab(id: string) {
-    if (id === activeTab) return
-    const oldIdx = TABS.findIndex(t => t.id === activeTab)
-    const newIdx = TABS.findIndex(t => t.id === id)
-    setDirection(newIdx > oldIdx ? 1 : -1)
-    setActiveTab(id)
-  }
+interface Props {
+  activeTab: string
+  direction: number
+  onNavigate: (id: string) => void
+  onOpenTerminal: () => void
+}
 
+export default function RightPanel({ activeTab, direction, onNavigate, onOpenTerminal }: Props) {
   return (
     <main className="right-panel">
 
@@ -49,7 +38,7 @@ export default function RightPanel() {
           <button
             key={tab.id}
             className={`tab ${activeTab === tab.id ? 'active' : ''}`}
-            onClick={() => switchTab(tab.id)}
+            onClick={() => onNavigate(tab.id)}
           >
             {activeTab === tab.id && (
               <motion.div
@@ -61,6 +50,13 @@ export default function RightPanel() {
             <span className="tab-label">{tab.label}</span>
           </button>
         ))}
+        <button
+          className="tab tab-terminal"
+          onClick={onOpenTerminal}
+          aria-label="Open terminal"
+        >
+          <span className="tab-label">Terminal</span>
+        </button>
       </nav>
 
       {/* TAB CONTENT */}

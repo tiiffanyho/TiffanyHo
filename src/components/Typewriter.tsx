@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 
 const TEXT =
-  'Design is an ongoing journey: one of learning, experimenting, and evolving. ' +
-  'I embrace each challenge as an opportunity to grow and adapt using my technical ' +
-  'expertise and passion for innovation in design. I strive to make technology more ' +
-  'intuitive, accessible, and meaningful to connect audiences and elevate impact.'
+  'Hey! I\'m Tiffany, a Systems Design Engineer @ The University of Waterloo! ' +
+  'I love to build software that do useful things, and I like making them better. ' +
+  'Motivated by curiosity, caffeine, and the joy of watching an idea become real. ' +
+  'Most importantly, I\'m chasing the same thing: build, learn, repeat.'
 
 const TYPE_SPEED  = 12   // ms per character
 const BLUE_WINDOW = 18   // how many recent characters stay blue

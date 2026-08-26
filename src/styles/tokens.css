@@ -30,6 +30,7 @@
   --font-body: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'Courier New', Courier, monospace;
   --font-hand: 'Caveat', cursive;
+  --font-terminal: 'JetBrains Mono', 'Courier New', Courier, monospace;
 
   /* ── Spacing & Shape ─────────────────────────────────────── */
   --gap:        12px;
