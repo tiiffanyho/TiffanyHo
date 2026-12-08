@@ -195,7 +195,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   animation: blink 0.55s step-end infinite;
 }
 
-/* resume button under the about-me text, in the same muted ink as the social icons */
+/* resume button under the about-me text, same colour as the Let's Talk button */
 .left-resume-btn {
   align-self: flex-start;
   display: inline-flex;
@@ -204,7 +204,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   margin-top: 10px;
   padding: 9px 16px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-black) 60%, var(--color-white));
+  background: var(--color-blue);
   color: var(--color-white);
   font-family: var(--font-body);
   font-size: 11px;
@@ -317,7 +317,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 }
 
 .contact-btn:hover {
-  background: #2563eb;
+  background: var(--color-black);
 }
 
 /* ─────────────────────────────────────────────────────────────
