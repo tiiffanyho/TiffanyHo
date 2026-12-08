@@ -1021,13 +1021,15 @@ body {
 .pd-carousel {
   position: relative;
   width: 100%;
-  border-radius: 12px;
-  overflow: hidden;
   margin-bottom: 24px;
-  background: var(--color-surface);
   display: flex;
   flex-direction: column;
 }
+
+/* round the media itself so the dots row below sits on the page, not in a box */
+.pd-carousel > .pd-img,
+.pd-carousel > .pd-video { border-radius: 12px; }
+.pd-carousel > .pd-placeholder { border-radius: 12px; background: var(--color-surface); }
 
 .pd-arrow {
   position: absolute;
