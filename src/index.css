@@ -93,50 +93,43 @@ body {
 
 .card-bottom { flex-shrink: 0; }
 
-/* ── music player card: fills whatever height is left at the bottom of the column ── */
-.card-music {
+/* ── currently reading card: fills whatever height is left at the bottom of the column ── */
+.card-reading {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
   padding: 20px 28px;
 }
-.mp-row { display: flex; align-items: center; gap: 14px; }
-.mp-disc {
-  width: 58px; height: 58px; flex-shrink: 0;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle, #1a130a 0 2px, #2a2118 2px 3px);
-  display: grid; place-items: center;
-  box-shadow: 0 2px 8px rgba(26, 19, 10, 0.25);
-  animation: mp-spin 4s linear infinite;
-  animation-play-state: paused;
+.rd-row { display: flex; align-items: center; gap: 16px; color: inherit; text-decoration: none; }
+a.rd-row:hover .rd-title { text-decoration: underline; }
+.rd-book {
+  width: 68px; aspect-ratio: 2 / 3; flex-shrink: 0;
+  border-radius: 2px 4px 4px 2px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(26, 19, 10, 0.28), inset 3px 0 0 rgba(0, 0, 0, 0.18);
+  transform: rotate(-3deg);
 }
-.mp-disc.is-spinning { animation-play-state: running; }
-[data-theme="dark"] .mp-disc { box-shadow: 0 0 0 1px rgba(240, 232, 213, 0.18), 0 2px 10px rgba(0, 0, 0, 0.5); }
-.mp-disc img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.mp-label { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 7px rgba(250, 246, 237, 0.0), 0 0 0 1px rgba(0,0,0,0.2); position: relative; }
-.mp-label::after { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: #1a130a; }
-@keyframes mp-spin { to { transform: rotate(360deg); } }
-.mp-info { flex: 1; min-width: 0; }
-.mp-kicker { font-family: var(--font-hand); font-size: 15px; font-weight: 600; color: var(--color-text-mid); line-height: 1; margin-bottom: 4px; }
-.mp-title { font-weight: 700; font-size: 14px; color: var(--color-black); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mp-artist { font-size: 12px; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mp-controls { display: flex; align-items: center; gap: 4px; }
-.mp-btn {
-  width: 30px; height: 30px; border: none; background: transparent; padding: 0; cursor: pointer;
-  display: grid; place-items: center; border-radius: 50%;
-  color: color-mix(in srgb, var(--color-black) 60%, var(--color-white));
-  transition: color 0.15s, background 0.15s;
+.rd-book img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rd-cover {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; padding: 6px;
+  /* a soft painted wash over the cover colour */
+  background-image: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22), transparent 60%),
+                    linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 4px, transparent 4px);
 }
-.mp-btn svg { width: 16px; height: 16px; fill: currentColor; }
-.mp-btn:hover { color: var(--color-black); }
-.mp-btn--play { width: 36px; height: 36px; background: color-mix(in srgb, var(--color-black) 60%, var(--color-white)); color: var(--color-white); }
-.mp-btn--play:hover { background: var(--color-black); color: var(--color-white); }
-.mp-btn--play:disabled { cursor: default; opacity: 0.7; }
-.mp-progress { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted); }
-.mp-bar { flex: 1; height: 4px; border-radius: 2px; background: var(--color-border); cursor: pointer; overflow: hidden; }
-.mp-bar-fill { height: 100%; background: var(--color-blue); border-radius: 2px; transition: width 0.2s linear; }
+.rd-cover-title {
+  font-family: var(--font-head); font-size: 9px; line-height: 1.15; text-align: center;
+  color: rgba(250, 246, 237, 0.92);
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+}
+.rd-info { flex: 1; min-width: 0; }
+.rd-kicker { font-family: var(--font-hand); font-size: 15px; font-weight: 600; color: var(--color-text-mid); line-height: 1; margin-bottom: 4px; }
+.rd-title { font-family: var(--font-head); font-size: 16px; line-height: 1.2; color: var(--color-black); }
+.rd-author { font-size: 12px; color: var(--color-text-muted); margin-top: 2px; }
+.rd-progress { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-family: var(--font-mono); font-size: 10px; color: var(--color-text-muted); }
+.rd-bar { flex: 1; height: 4px; border-radius: 2px; background: var(--color-border); overflow: hidden; }
+.rd-bar-fill { height: 100%; background: var(--color-blue); border-radius: 2px; }
 
 .name {
   font-family: var(--font-head);
