@@ -167,7 +167,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 
 .tw-block {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.7;
 }
 
@@ -177,7 +177,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 
 .tw-blue {
   color: var(--color-blue);
-  text-shadow: 0 0 14px rgba(59, 130, 246, 0.65), 0 0 4px rgba(59, 130, 246, 0.3);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--color-blue) 65%, transparent), 0 0 4px color-mix(in srgb, var(--color-blue) 30%, transparent);
 }
 
 .tw-black {
@@ -191,7 +191,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   background: var(--color-blue);
   margin-left: 1px;
   vertical-align: text-bottom;
-  box-shadow: 0 0 8px rgba(59, 130, 246, 1);
+  box-shadow: 0 0 8px var(--color-blue);
   animation: blink 0.55s step-end infinite;
 }
 
@@ -205,7 +205,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   padding: 9px 16px;
   border-radius: var(--radius-sm);
   background: var(--color-blue);
-  color: var(--color-white);
+  color: var(--color-on-accent);
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 700;
@@ -214,7 +214,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   text-decoration: none;
   transition: background 0.2s;
 }
-.left-resume-btn:hover { background: var(--color-black); }
+.left-resume-btn:hover { background: var(--color-accent-hover); }
 
 /* ── experience marquee — scrolling logo/name ticker at the bottom of card-top ── */
 .exp-marquee {
@@ -248,7 +248,10 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   height: 22px;
   object-fit: contain;
   flex-shrink: 0;
+  /* monochrome so the strip reads as one set; multiply drops white logo backgrounds */
+  filter: grayscale(1) contrast(1.15);
   mix-blend-mode: multiply;
+  opacity: 0.75;
 }
 
 .exp-marquee-name {
@@ -303,7 +306,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   flex-shrink: 0;
   white-space: nowrap;
   background: var(--color-blue);
-  color: var(--color-white);
+  color: var(--color-on-accent);
   font-family: var(--font-body);
   font-size: 10px;
   font-weight: 700;
@@ -317,7 +320,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 }
 
 .contact-btn:hover {
-  background: var(--color-black);
+  background: var(--color-accent-hover);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -430,8 +433,8 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   transition: background 0.18s;
 }
 
-.tab:hover  { background: rgba(255,255,255,0.35); }
-.tab.active { background: rgba(255,255,255,0.65); }
+.tab:hover  { background: color-mix(in srgb, var(--color-white) 50%, transparent); }
+.tab.active { background: var(--color-white); }
 
 .tab-indicator {
   position: absolute;
@@ -1017,10 +1020,10 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 
 .pd-link-btn--link {
   background: var(--color-blue);
-  color: var(--color-white);
+  color: var(--color-on-accent);
 }
 
-.pd-link-btn--link:hover { opacity: 0.85; }
+.pd-link-btn--link:hover { background: var(--color-accent-hover); }
 
 .pd-link-btn--github {
   background: var(--color-black);
@@ -1287,6 +1290,10 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   position: absolute;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
 }
+/* light mode: the blurred band around the painting fades into the page instead of going muddy */
+:root:not([data-theme="dark"]) .desk-box { background: var(--color-bg); }
+:root:not([data-theme="dark"]) .desk-backdrop { opacity: 0.4; filter: blur(28px) saturate(1.05); }
+:root:not([data-theme="dark"]) .desk-scene { box-shadow: 0 0 40px rgba(60, 40, 20, 0.12); }
 .desk-bg {
   position: absolute;
   inset: 0;
@@ -1347,8 +1354,8 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   font-family: var(--font-hand);
   font-size: 22px;
   font-weight: 700;
-  color: #3a2512;
-  background: #fbf3e4;
+  color: #1f1a16;
+  background: #faf6ef;
   padding: 2px 12px;
   border-radius: 999px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
@@ -1374,8 +1381,8 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   gap: 20px;
   align-items: center;
   max-width: 520px;
-  background: #fbf6ec;
-  color: #1a130a;
+  background: #faf6ef;
+  color: #1f1a16;
   border-radius: 16px;
   padding: 18px 22px 18px 18px;
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
@@ -1388,7 +1395,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   background: none;
   font-size: 24px;
   line-height: 1;
-  color: #7a6248;
+  color: #6b5e52;
   cursor: pointer;
 }
 .desk-me-photo {
@@ -1400,9 +1407,9 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   transform: rotate(-3deg);
 }
 .desk-me-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; }
-.desk-me-hi { font-family: var(--font-hand); font-size: 24px; font-weight: 700; color: #b0645f; margin: 0; }
+.desk-me-hi { font-family: var(--font-hand); font-size: 24px; font-weight: 700; color: #8a5a2b; margin: 0; }
 .desk-me-name { font-family: var(--font-head); font-size: 30px; font-weight: 700; margin: 0 0 8px; line-height: 1.1; }
-.desk-me-facts { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-body); font-size: 13.5px; color: #4a3a26; }
+.desk-me-facts { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-body); font-size: 13.5px; color: #4a3f35; }
 .desk-me-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .desk-me-actions button {
   font-family: var(--font-body);
@@ -1410,14 +1417,14 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #fbf6ec;
-  background: #8a6030;
+  color: #faf6ef;
+  background: #8a5a2b;
   border: 0;
   border-radius: 6px;
   padding: 7px 12px;
   cursor: pointer;
 }
-.desk-me-actions button:hover { background: #6f4c25; }
+.desk-me-actions button:hover { background: #74491f; }
 @media (max-width: 760px) {
   .desk-me { flex-direction: column; text-align: center; }
   .desk-me-facts { align-items: center; }
@@ -1443,17 +1450,17 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8a6030;
+  color: #8a5a2b;
   background: transparent;
-  border: 1.5px solid #d9c6a5;
+  border: 1.5px solid #d8ccb9;
   border-radius: 999px;
   padding: 6px 14px;
   cursor: pointer;
 }
-.desk-travel-tab:hover { border-color: #8a6030; }
-.desk-travel-tab.is-active { background: #8a6030; border-color: #8a6030; color: #fbf6ec; }
-.desk-travel-when { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #b0645f; }
-.desk-travel-note { font-family: var(--font-hand); font-size: 18px; line-height: 1.15; color: #4a3a26; margin: 0 0 8px; }
+.desk-travel-tab:hover { border-color: #8a5a2b; }
+.desk-travel-tab.is-active { background: #8a5a2b; border-color: #8a5a2b; color: #faf6ef; }
+.desk-travel-when { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a5a2b; }
+.desk-travel-note { font-family: var(--font-hand); font-size: 18px; line-height: 1.15; color: #4a3f35; margin: 0 0 8px; }
 .desk-travel-photos { columns: 3 160px; column-gap: 10px; }
 /* small trips: two wider columns so the photos fill the card evenly */
 .desk-travel-photos--few { columns: 2; }
@@ -1463,14 +1470,14 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   margin: 0 0 10px;
   padding: 0;
   border: 0;
-  background: #e8e2d8;
+  background: #ebe2d4;
   overflow: hidden;
   break-inside: avoid;
   cursor: zoom-in;
 }
 .desk-travel-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
 .desk-travel-photo:hover img { transform: scale(1.03); }
-.desk-travel-wish { font-family: var(--font-body); font-size: 13px; color: #4a3a26; margin: 0; }
+.desk-travel-wish { font-family: var(--font-body); font-size: 13px; color: #4a3f35; margin: 0; }
 .desk-travel-zoom {
   position: fixed;
   inset: 0;
@@ -1503,7 +1510,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   border-radius: 50%;
   border: 0;
   background: rgba(251, 243, 228, 0.92);
-  color: #3a2512;
+  color: #1f1a16;
   font-family: var(--font-head);
   font-style: italic;
   font-weight: 700;
@@ -1513,11 +1520,11 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(6px);
 }
-.desk-info-btn:hover { background: #fbf3e4; }
+.desk-info-btn:hover { background: #faf6ef; }
 .desk-legend {
   background: rgba(251, 243, 228, 0.95);
   backdrop-filter: blur(8px);
-  color: #3a2512;
+  color: #1f1a16;
   border-radius: 14px;
   padding: 14px 18px 12px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
@@ -1525,19 +1532,19 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   transform-origin: bottom left;
 }
 .desk-legend-title { font-family: var(--font-hand); font-size: 24px; font-weight: 700; margin: 0; line-height: 1.1; }
-.desk-legend-sub { font-family: var(--font-body); font-size: 12px; color: #7a6248; margin: 2px 0 8px; }
+.desk-legend-sub { font-family: var(--font-body); font-size: 12px; color: #6b5e52; margin: 2px 0 8px; }
 .desk-legend ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .desk-legend button {
   font-family: var(--font-body);
   font-size: 14px;
-  color: #5a4630;
+  color: #6b5e52;
   background: none;
   border: 0;
   padding: 3px 0;
   cursor: pointer;
   text-align: left;
 }
-.desk-legend button b { color: #1a130a; }
+.desk-legend button b { color: #1f1a16; }
 .desk-legend button:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 760px) {
@@ -1597,7 +1604,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 .ps-label {
   font-family: var(--font-hand);
   font-weight: 700;
-  color: #3a2512;
+  color: #1f1a16;
   margin-top: 2px;
   line-height: 1;
 }
@@ -1612,8 +1619,8 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   font-size: 13px;
   line-height: 1.45;
   text-align: center;
-  color: #3a2512;
-  background: #fbf6ec;
+  color: #1f1a16;
+  background: #faf6ef;
   border-radius: 10px;
   padding: 8px 12px;
   box-shadow: 0 8px 20px rgba(58, 37, 18, 0.2);
@@ -1664,7 +1671,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   width: 100%;
   padding: 0;
   border: 0;
-  background: #e8e2d8;
+  background: #ebe2d4;
   overflow: hidden;
   cursor: zoom-in;
 }
@@ -1724,25 +1731,25 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   .vs-caption { flex-direction: column; gap: 2px; }
 }
 
-/* Dark mode: "multiply" (used to drop the logos' white backgrounds on the cream theme)
-   turns them near-black on a dark page, so set them on a small cream tile instead. */
-[data-theme="dark"] .sb-logo,
+/* Dark mode: "multiply" would turn the logos near-black on a dark page.
+   Inverting then screening drops their white backgrounds and leaves light monochrome marks. */
 [data-theme="dark"] .exp-marquee-logo {
+  filter: grayscale(1) invert(1) contrast(1.1);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+[data-theme="dark"] .sb-logo {
   mix-blend-mode: normal;
-  background: #f4ede1;
+  background: #ede5d8;
   border-radius: 10px;
   padding: 5px;
   box-sizing: border-box;
 }
-[data-theme="dark"] .exp-marquee-logo {
-  border-radius: 5px;
-  padding: 2px;
-}
 
 /* Dark mode: passion labels were hard-coded dark brown */
-[data-theme="dark"] .ps-label { color: #f1e4cf; }
+[data-theme="dark"] .ps-label { color: var(--color-text); }
 @media (max-width: 760px) {
-  [data-theme="dark"] .ps-blurb { color: #d9c9b0; }
+  [data-theme="dark"] .ps-blurb { color: var(--color-text-mid); }
 }
 
 /* Phones: show project screenshots whole instead of cropping them to a fixed height */
