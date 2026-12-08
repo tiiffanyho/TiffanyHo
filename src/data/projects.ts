@@ -52,6 +52,7 @@ export interface Project {
   description?: string
   tags: string[]
   images?: string[]   // first image used as card thumbnail
+  imageAlts?: string[]   // descriptions for screen readers, same order as images
   video?: string
   inspiration?: string | string[]
   whatItDoes?: string | string[]
@@ -99,6 +100,13 @@ export const projects: Project[] = [
     description: 'A full-stack, mobile-friendly platform built with UW Blueprint for the Mississippi Farm to School Network, a statewide non-profit connecting schools with local farmers.',
     tags: ['SvelteKit', 'TypeScript', 'GraphQL', 'Express', 'Firebase', 'Firestore'],
     images: [mfsnMap, mfsnFarmView, mfsnApproval, mfsnAdmin, mfsnAnnouncements],
+    imageAlts: [
+      'Farm map: a searchable list of farms beside a map with colour-coded pins',
+      'Farm detail panel with photo, address, contact info and products, next to the map',
+      'Admin review of a new farm application with Approve and Request Changes buttons',
+      'Admin farms table with search, export and add-farm controls',
+      'Admin announcements calendar showing active, scheduled and expired announcements',
+    ],
     inspiration:
       'Schools that want fresh, local food often get lost in procurement, and small farmers struggle to reach them. The Mississippi Farm to School Network wanted one place to bring the two together and strengthen local food systems across the state.',
     whatItDoes: [
@@ -114,6 +122,11 @@ export const projects: Project[] = [
     description: 'UW Blueprint\'s internal tool for running its own recruitment, from reviewing applications to scheduling interviews.',
     tags: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'Sequelize', 'PostgreSQL'],
     images: [recruitApplications, recruitInvites, recruitSendInvites],
+    imageAlts: [
+      'Design applications table with reviewer scores and review statuses',
+      'Interview invites page grouping interviewer pairs with their interviewees',
+      'Confirmation dialog for sending interview invite emails',
+    ],
     inspiration:
       'Every term, UW Blueprint reviews a large wave of applications and runs interviews for them. The Internal Tools team is building a dedicated platform so reviewers and admins aren\'t juggling spreadsheets and messages to keep track of who is reviewing or interviewing whom.',
     whatItDoes: [

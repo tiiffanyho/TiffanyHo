@@ -140,7 +140,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         {thumbnail && (
           <img
             src={thumbnail}
-            alt={project.name}
+            alt={project.imageAlts?.[0] ?? `${project.name} preview`}
             className={`pc-img ${hovered && project.video ? 'pc-img--hidden' : ''}`}
           />
         )}
@@ -214,7 +214,7 @@ function MediaCarousel({ project }: { project: Project }) {
       ) : slide.type === 'video' ? (
         <video key={slide.src} src={slide.src} className="pd-video" autoPlay muted loop playsInline />
       ) : (
-        <img key={slide.src} src={slide.src} alt={`${project.name} screenshot ${idx}`} className="pd-img" />
+        <img key={slide.src} src={slide.src} alt={project.imageAlts?.[(project.images ?? []).indexOf(slide.src)] ?? `${project.name} screenshot ${idx + 1} of ${total}`} className="pd-img" />
       )}
 
       {total > 1 && (
@@ -287,7 +287,7 @@ function AppMediaShowcase({ project }: { project: Project }) {
           transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
         >
           {current.kind === 'phones' ? (
-            <PhoneShowcase images={current.images} />
+            <PhoneShowcase images={current.images} name={project.name} />
           ) : current.kind === 'video' && getYouTubeId(current.src) ? (
             <iframe
               className="pd-video pd-video--yt"
@@ -298,7 +298,7 @@ function AppMediaShowcase({ project }: { project: Project }) {
           ) : current.kind === 'video' ? (
             <video src={current.src} className="pd-video" autoPlay muted loop playsInline />
           ) : (
-            <img src={current.src} alt={`design ${slide + 1}`} className="app-design-img" />
+            <img src={current.src} alt={`${project.name} design overview`} className="app-design-img" />
           )}
         </motion.div>
       </AnimatePresence>
@@ -334,7 +334,7 @@ const PHONE_Y_OFFSETS = [
   [32, 14, 0, 14, 32],
 ]
 
-function PhoneShowcase({ images }: { images: string[] }) {
+function PhoneShowcase({ images, name }: { images: string[]; name: string }) {
   const [, setActive] = useState<number | null>(null)
   const [spread, setSpread] = useState(false)
   const phones = images.slice(0, PHONES_PER_PAGE)
@@ -363,7 +363,7 @@ function PhoneShowcase({ images }: { images: string[] }) {
               onHoverStart={() => setActive(i)}
               onHoverEnd={() => setActive(null)}
             >
-              <img src={src} alt={`screen ${i + 1}`} className="app-phone-img" />
+              <img src={src} alt={`${name} app screen ${i + 1}`} className="app-phone-img" />
             </motion.div>
           )
         })}
