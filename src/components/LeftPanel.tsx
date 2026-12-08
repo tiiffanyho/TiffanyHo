@@ -1,6 +1,7 @@
 import StatusBar from './StatusBar'
 import Typewriter from './Typewriter'
 import ExperienceMarquee from './ExperienceMarquee'
+import MusicPlayer from './MusicPlayer'
 import resumePdf from './images/resume/TiffanyHoResume.pdf?url'
 
 export default function LeftPanel() {
@@ -34,6 +35,8 @@ export default function LeftPanel() {
           </div>
         </div>
       </div>
+
+      <MusicPlayer />
 
     </div>
   )
