@@ -29,13 +29,13 @@ export default function LeftPanel() {
       {/* bottom card — tagline + contact */}
       <div className="card card-bottom">
         <div className="tagline-row">
-          <p className="tagline-heading">
-            <span className="tagline-blue">Big ideas</span> start with a simple hello.
-          </p>
-          <div className="tagline-right">
+          <div className="tagline-text">
+            <p className="tagline-heading">
+              <span className="tagline-blue">Big ideas</span> start with a simple hello.
+            </p>
             <p className="tagline-sub">Let's build something together.</p>
-            <a className="contact-btn" href="mailto:tiffanyho0903@gmail.com">Contact Me</a>
           </div>
+          <a className="contact-btn" href="mailto:tiffanyho0903@gmail.com">Contact Me</a>
         </div>
       </div>
 

@@ -273,26 +273,28 @@ body {
 
 .tagline-row {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tagline-text {
+  display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .tagline-heading {
   font-family: var(--font-head);
   font-size: 18px;
   line-height: 1.2;
+  text-wrap: balance;
   color: var(--color-black);
 }
 
 .tagline-blue {
   color: var(--color-blue);
-}
-
-.tagline-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
 }
 
 .tagline-sub {
@@ -305,6 +307,8 @@ body {
 
 .contact-btn {
   display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
   background: var(--color-blue);
   color: var(--color-white);
   font-family: var(--font-body);
