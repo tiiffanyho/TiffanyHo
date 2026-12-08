@@ -35,7 +35,7 @@ export default function LeftPanel() {
             </p>
             <p className="tagline-sub">Let's build something together.</p>
           </div>
-          <a className="contact-btn" href="mailto:tiffanyho0903@gmail.com">Contact Me</a>
+          <a className="contact-btn" href="mailto:tiffanyho0903@gmail.com">Let’s Talk</a>
         </div>
       </div>
 
