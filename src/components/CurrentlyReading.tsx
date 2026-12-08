@@ -1,7 +1,7 @@
 import { currentlyReading as book } from '../data/reading'
 
 export default function CurrentlyReading() {
-  const pct = Math.max(0, Math.min(100, Math.round(book.progress)))
+  const pct = book.progress === undefined ? null : Math.max(0, Math.min(100, Math.round(book.progress)))
   const Wrap = book.link ? 'a' : 'div'
 
   return (
@@ -25,6 +25,7 @@ export default function CurrentlyReading() {
           <p className="rd-title">{book.title}</p>
           <p className="rd-author">{book.author}</p>
 
+          {pct !== null && (
           <div className="rd-progress">
             <div
               className="rd-bar"
@@ -38,6 +39,7 @@ export default function CurrentlyReading() {
             </div>
             <span>{pct}%</span>
           </div>
+          )}
         </div>
       </Wrap>
     </div>
