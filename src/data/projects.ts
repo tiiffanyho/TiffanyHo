@@ -138,6 +138,7 @@ export const projects: Project[] = [
   {
     name: 'Coach Studio',
     github: 'https://github.com/tiiffanyho/personal-trainer',
+    link: 'https://coach-studio-two.vercel.app',
     description: 'A desktop program builder for personal trainers and physios to plan strength and return-to-play programs, from weekly cycles down to every set, rep, and tempo.',
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'dnd-kit', 'Figma'],
     images: [coachStudio, coachStudio1],
