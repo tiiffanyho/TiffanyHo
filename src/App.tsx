@@ -7,13 +7,16 @@ import TerminalModal from './components/TerminalModal'
 const TAB_ORDER = ['home', 'experience', 'projects', 'passions']
 
 export default function App() {
-  const [dark, setDark] = useState(false)
+  // start from the theme index.html already applied (saved choice), so there's no flash or mismatch
+  const [dark, setDark] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark')
   const [terminalOpen, setTerminalOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('home')
   const [direction, setDirection] = useState(0)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#14110f' : '#ede5d8')
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch { /* storage blocked: the choice just won't be remembered */ }
   }, [dark])
 
   function navigate(id: string) {

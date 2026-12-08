@@ -6,7 +6,7 @@
     <title>Tiffany Ho</title>
     <link rel="icon" type="image/svg+xml" href="/th.svg" />
     <meta name="description" content="Systems Design Engineering student at the University of Waterloo. Projects, experience and the things I love, on a painted desk you can click around." />
-    <meta name="theme-color" content="#ede5d0" />
+    <meta name="theme-color" content="#ede5d8" />
     <!-- link previews (LinkedIn, iMessage, Slack, X). Once the site has a domain,
          change og:image / twitter:image to the full address, e.g. https://your-site.com/og.jpg -->
     <meta property="og:type" content="website" />
@@ -26,7 +26,16 @@
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-  </head>
+      <!-- apply the saved light/night choice before the page draws, so it never flashes the wrong theme -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#14110f')
+        }
+      } catch (e) {}
+    </script>
+</head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
