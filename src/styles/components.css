@@ -12,26 +12,27 @@
   padding: 28px;
 }
 
-/* ── Section heading (Bebas Neue, large) ─────────────────────
-   Used at the top of Experience, Projects, Memories tabs.    */
+/* ── Section heading ──────────────────────────────────────── */
+/* The tab strip already names each page, so the big title is hidden
+   on screen but kept for screen readers. */
 .section-head {
-  font-family: var(--font-head);
-  font-size: clamp(36px, 4.5vw, 56px);
-  line-height: 1;
-  color: var(--color-black);
-  margin-bottom: 32px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .section-head-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 20px;
-  margin-bottom: 32px;
-}
-
-.section-head-row .section-head {
-  margin-bottom: 0;
+  margin-bottom: 20px;
 }
 
 .resume-btn {
