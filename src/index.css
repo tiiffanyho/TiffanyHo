@@ -1290,6 +1290,81 @@ body {
   .projects-grid { grid-template-columns: 1fr; }
 }
 
+/* ─────────────────────────────────────────────────────────────
+   PASSIONS
+   ───────────────────────────────────────────────────────────── */
+.passions-intro {
+  font-family: var(--font-hand);
+  font-size: 24px;
+  color: var(--color-text-mid);
+  margin: -6px 0 20px;
+}
+.ps-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 820;
+  min-height: 460px;
+}
+.ps-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: default;
+  user-select: none;
+}
+.ps-sticker {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* white die-cut edge + soft shadow, like a sticker */
+  filter:
+    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+    drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
+    drop-shadow(0 10px 12px rgba(58, 37, 18, 0.25));
+}
+.ps-emoji { text-align: center; line-height: 1; }
+.ps-label {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: #3a2512;
+  margin-top: 2px;
+  line-height: 1;
+}
+.ps-blurb {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max(180px, 90%);
+  max-width: 240px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  color: #3a2512;
+  background: #fbf6ec;
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 8px 20px rgba(58, 37, 18, 0.2);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .ps-board {
+    aspect-ratio: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 16px;
+    padding: 20px 16px 28px;
+  }
+  .ps-item { position: static; width: auto !important; }
+  .ps-sticker { max-height: 150px; width: auto; max-width: 100%; }
+  .ps-emoji { font-size: 90px !important; }
+  .ps-blurb { position: static; translate: none; opacity: 1 !important; transform: none !important; box-shadow: none; background: none; padding: 4px 0 0; width: auto; }
+}
+
 /* Dark mode: "multiply" (used to drop the logos' white backgrounds on the cream theme)
    turns them near-black on a dark page, so set them on a small cream tile instead. */
 [data-theme="dark"] .sb-logo,
@@ -1303,4 +1378,10 @@ body {
 [data-theme="dark"] .exp-marquee-logo {
   border-radius: 5px;
   padding: 2px;
+}
+
+/* Dark mode: passion labels were hard-coded dark brown */
+[data-theme="dark"] .ps-label { color: #f1e4cf; }
+@media (max-width: 760px) {
+  [data-theme="dark"] .ps-blurb { color: #d9c9b0; }
 }
