@@ -53,6 +53,7 @@ export interface Project {
   tags: string[]
   images?: string[]   // first image used as card thumbnail
   imageAlts?: string[]   // descriptions for screen readers, same order as images
+  designImageAlts?: string[]   // same, for designImages
   video?: string
   inspiration?: string | string[]
   whatItDoes?: string | string[]
@@ -75,6 +76,22 @@ export const projects: Project[] = [
     description: 'A QNX-based Raspberry Pi wearable and companion iOS app that detect obstacles and people and speak directions, so blind and low-vision users can walk with confidence. Built at Hack Western 13 (MLH).',
     tags: ['C++17', 'QNX', 'TensorFlow Lite', 'iOS', 'React Native', 'Expo', 'TypeScript', 'Figma'],
     images: [brim, brimApp1, brimApp2, brimApp3, brimApp4, brimApp5, brimApp6, brimApp7, brimApp8],
+    imageAlts: [
+      'Brim logo, a bunny in a purple cap, over the line "A wearable helping blind and low-vision people move safely"',
+      'Brim app welcome screen saying "Hi, I’m Brim."',
+      'Setup screen asking you to turn on your hat and connect it',
+      'Voice check screen asking "Can you hear me?" with a sample spoken alert',
+      'Setup finished screen saying "You’re all set"',
+      'Live alert screen saying "Chair ahead, move left."',
+      'Settings for what Brim announces, with toggles and a speech-speed slider',
+      'Live screen saying "Clear path ahead."',
+      'Device health screen showing connection, battery and camera status',
+    ],
+    designImageAlts: [
+      'Concept board "Brim, without limits" showing the hat and glasses and their sensors',
+      'Overview of all the Brim app screens laid out together',
+      'Live camera view with the obstacles Brim detected listed beside it',
+    ],
     designImages: [brimVision, brimScreens, brimLiveCamera],
     video: 'https://www.youtube.com/watch?v=29WxZttRXc0',
     whatItDoes: [
@@ -142,6 +159,10 @@ export const projects: Project[] = [
     description: 'A desktop program builder for personal trainers and physios to plan strength and return-to-play programs, from weekly cycles down to every set, rep, and tempo.',
     tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'dnd-kit', 'Figma'],
     images: [coachStudio, coachStudio1],
+    imageAlts: [
+      'Coach Studio program builder in dark mode: exercise library, a day plan with sets, reps and tempo, and the selected exercise’s details',
+      'Coach Studio program builder in light mode',
+    ],
     inspiration:
       'My brother works as a physiotherapist, a personal trainer, and a hockey coach, and he was juggling all of those jobs, training plans, and clients across scattered spreadsheets and notes. I built Coach Studio to give him one place to organize everything, from an athlete\'s whole program down to every set and rep.',
     whatItDoes: [
@@ -167,6 +188,12 @@ export const projects: Project[] = [
     description: 'AI budgeting tool that turns receipts into digital stickers for memory-keeping collages. Built at SheHacks 2026 (MLH).',
     tags: ['React', 'TypeScript', 'Vite', 'Zustand', 'Gemini API', 'Figma'],
     images: [receiptJars, receiptJars1, receiptJars2, receiptJars3],
+    imageAlts: [
+      'Example board: receipts, photos and stickers arranged into a collage',
+      'Intro screen about finding meaning in small everyday purchases, beside receipt stickers',
+      'Feature list: scans receipts, tracks spending, and turns receipts into stickers for collages',
+      'Upload receipt and add photos screens, with smart tracking, budget tracking and collage features listed',
+    ],
     video: 'https://www.youtube.com/watch?v=st5KmNxq5_c&t=1s',
     inspiration:
       'I wanted a way to make budgeting feel personal and fun instead of stressful. Receipts hold little snapshots of daily life — that coffee before a big day, a grocery run with a friend — and I wanted to capture that.',
@@ -188,6 +215,15 @@ export const projects: Project[] = [
     description: 'A web-based rehabilitation companion for older adults managing chronic conditions at home.',
     tags: ['HTML/CSS', 'JS', 'Figma', 'MediaPipe', 'Python'],
     images: [rehably1, rehably2, rehably3, rehably4, rehably5, rehably6, rehably7],
+    imageAlts: [
+      'Rehably home page, "Recovery, guided every step of the way", with how it works',
+      'Arthritis page with recommended exercises',
+      'Exercise session with the webcam view and a 3 of 10 reps counter',
+      'Your Conditions page listing recovery programs',
+      'Knee Replacement page with recommended exercises',
+      'Stroke Recovery page with recommended exercises',
+      'Hip Replacement page with recommended exercises and a safety note',
+    ],
     inspiration:
       'We wanted older adults and people managing chronic conditions to take responsibility and accountability over their physical therapy at home. Clinical research shows that adherence drops when patients lack real-time feedback, so we set out to build a coach with measurable progress. The vision: make high quality rehab support as accessible as opening a browser.',
     whatItDoes: [
@@ -211,6 +247,22 @@ export const projects: Project[] = [
     description: 'StudySphere is an iOS study companion app built to help students connect, share, manage, and optimize their study routines.',
     tags: ['Swift', 'XCode', 'SwiftUI', 'UIKit', 'Swift Playgrounds', 'Keynote', 'Figma'],
     images: [studySphere1, studySphere2, studySphere3, studySphere4, studySphere5, studySphere6, studySphere7, studySphere8, studySphere9, studySphere10, studySphere11],
+    imageAlts: [
+      'StudySphere welcome, log in and sign up screens side by side',
+      'Welcome screen with log in and sign up buttons',
+      'Log in screen',
+      'Sign up screen',
+      'Home screen with today’s tasks',
+      'Home screen with study lists and progress',
+      'Profile screen with account details and settings',
+      'Whiteboard screen for sketching notes',
+      'Study AI chat screen',
+      'Calendar screen for July 2024 with upcoming events',
+      'Messages screen with a list of conversations',
+    ],
+    designImageAlts: [
+      'StudySphere design system: colour palette, type styles, screen flow and icons',
+    ],
     inspiration: 'As a solo developer, I wanted older adults and students managing their own health to feel genuinely supported at home — not just handed a PDF of exercises and left to figure it out. Clinical research shows that adherence drops sharply without real-time feedback, so I set out to build a one-person-built coach with measurable progress baked in. The vision: make high-quality rehab support as accessible as opening a browser, without a clinical team required on the other end.',
     whatItDoes: [
       'Rehably provides a web-based rehabilitation companion that guides users through condition-specific routines such as sit-to-stand and arthritis-friendly exercises.',
@@ -233,6 +285,10 @@ export const projects: Project[] = [
     github: 'https://github.com/CREATE-Conference/create-website',
     link: 'https://www.createmarkham.ca/',
     images: [create, create1],
+    imageAlts: [
+      'CREATE Markham participants in matching hoodies, gathered for a group photo in a lodge',
+      'CREATE Markham website home page with photos from the conference',
+    ],
     inspiration: "CREATE Markham needed a digital home that reflected its mission of youth empowerment and community engagement. The goal was to build a clean, modern site that could showcase the council's initiatives, events, and members while being easy to maintain and scale as the organization grows.",
     whatItDoes: [
       "Serves as the public-facing platform for CREATE Markham, introducing the council's mission, values, and team to the community.",

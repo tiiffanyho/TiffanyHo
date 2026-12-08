@@ -287,7 +287,7 @@ function AppMediaShowcase({ project }: { project: Project }) {
           transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
         >
           {current.kind === 'phones' ? (
-            <PhoneShowcase images={current.images} name={project.name} />
+            <PhoneShowcase images={current.images} name={project.name} altFor={src => project.imageAlts?.[(project.images ?? []).indexOf(src)]} />
           ) : current.kind === 'video' && getYouTubeId(current.src) ? (
             <iframe
               className="pd-video pd-video--yt"
@@ -298,7 +298,7 @@ function AppMediaShowcase({ project }: { project: Project }) {
           ) : current.kind === 'video' ? (
             <video src={current.src} className="pd-video" autoPlay muted loop playsInline />
           ) : (
-            <img src={current.src} alt={`${project.name} design overview`} className="app-design-img" />
+            <img src={current.src} alt={project.designImageAlts?.[(project.designImages ?? []).indexOf(current.src)] ?? `${project.name} design overview`} className="app-design-img" />
           )}
         </motion.div>
       </AnimatePresence>
@@ -334,7 +334,7 @@ const PHONE_Y_OFFSETS = [
   [32, 14, 0, 14, 32],
 ]
 
-function PhoneShowcase({ images, name }: { images: string[]; name: string }) {
+function PhoneShowcase({ images, name, altFor }: { images: string[]; name: string; altFor?: (src: string) => string | undefined }) {
   const [, setActive] = useState<number | null>(null)
   const [spread, setSpread] = useState(false)
   const phones = images.slice(0, PHONES_PER_PAGE)
@@ -363,7 +363,7 @@ function PhoneShowcase({ images, name }: { images: string[]; name: string }) {
               onHoverStart={() => setActive(i)}
               onHoverEnd={() => setActive(null)}
             >
-              <img src={src} alt={`${name} app screen ${i + 1}`} className="app-phone-img" />
+              <img src={src} alt={altFor?.(src) ?? `${name} app screen ${i + 1}`} className="app-phone-img" />
             </motion.div>
           )
         })}
