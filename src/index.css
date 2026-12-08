@@ -830,6 +830,10 @@ body {
   object-fit: cover;
 }
 
+.app-media-slide .pd-video {
+  border-radius: 12px;
+}
+
 /* ── app phone showcase ── */
 .app-phone-showcase-wrapper {
   display: flex;
@@ -1068,27 +1072,36 @@ body {
 .pd-arrow--right { right: 12px; }
 
 .pd-dots {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
-  gap: 6px;
-  z-index: 2;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0 12px;
 }
 
 .pd-dot {
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.5);
+  background: var(--color-text-mid);
+  opacity: 0.4;
   border: none;
   cursor: pointer;
   padding: 0;
-  transition: background 0.2s;
+  transition: opacity 0.2s, transform 0.2s, background 0.2s;
 }
 
-.pd-dot--active { background: #fff; }
+.pd-dot:hover { opacity: 0.8; }
+
+.pd-dot--active {
+  background: var(--color-black);
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* arrows stay centred on the image, not the image + dots row */
+.pd-carousel > .pd-arrow,
+.app-media-showcase > .pd-arrow { top: calc(50% - 15px); }
 
 .pd-title {
   font-family: var(--font-head);

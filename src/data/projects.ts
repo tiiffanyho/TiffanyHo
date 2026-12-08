@@ -1,3 +1,17 @@
+import brim from '../components/images/projectImages/brim/brim.jpg'
+import brimApp1 from '../components/images/projectImages/brim/brimApp1.jpg'
+import brimApp2 from '../components/images/projectImages/brim/brimApp2.jpg'
+import brimApp3 from '../components/images/projectImages/brim/brimApp3.jpg'
+import brimApp4 from '../components/images/projectImages/brim/brimApp4.jpg'
+import brimApp5 from '../components/images/projectImages/brim/brimApp5.jpg'
+import brimApp6 from '../components/images/projectImages/brim/brimApp6.jpg'
+import brimApp7 from '../components/images/projectImages/brim/brimApp7.jpg'
+import brimApp8 from '../components/images/projectImages/brim/brimApp8.jpg'
+import brimScreens from '../components/images/projectImages/brim/brimScreens.jpg'
+import brimLiveCamera from '../components/images/projectImages/brim/brimLiveCamera.jpg'
+import brimVision from '../components/images/projectImages/brim/brimVision.svg'
+import coachStudio from '../components/images/projectImages/coachStudio/coachStudio.jpg'
+import coachStudio1 from '../components/images/projectImages/coachStudio/coachStudio1.jpg'
 import receiptJars from '../components/images/projectImages/receiptJars/receiptJars.jpg'
 import receiptJars1 from '../components/images/projectImages/receiptJars/receiptJars1.jpg'
 import receiptJars2 from '../components/images/projectImages/receiptJars/receiptJars2.jpg'
@@ -15,7 +29,7 @@ import studySphere10 from '../components/images/projectImages/studySphere/studyS
 import studySphere11 from '../components/images/projectImages/studySphere/studySphere11.png'
 import studySphereDesign from '../components/images/projectImages/studySphere/studySphereDesign.png'
 import create from '../components/images/projectImages/createMarkham/create.jpg'
-import create1 from '../components/images/projectImages/createMarkham/create1.png'
+import create1 from '../components/images/projectImages/createMarkham/create1.avif'
 import rehably1 from '../components/images/projectImages/rehably/rehably1.png'
 import rehably2 from '../components/images/projectImages/rehably/rehably2.png'
 import rehably3 from '../components/images/projectImages/rehably/rehably3.png'
@@ -23,6 +37,14 @@ import rehably4 from '../components/images/projectImages/rehably/rehably4.png'
 import rehably5 from '../components/images/projectImages/rehably/rehably5.png'
 import rehably6 from '../components/images/projectImages/rehably/rehably6.png'
 import rehably7 from '../components/images/projectImages/rehably/rehably7.png'
+import mfsnMap from '../components/images/projectImages/mfsn/farm-map.jpg'
+import mfsnFarmView from '../components/images/projectImages/mfsn/farm-view.jpg'
+import mfsnAdmin from '../components/images/projectImages/mfsn/farm-admin.jpg'
+import mfsnApproval from '../components/images/projectImages/mfsn/farm-approval.jpg'
+import mfsnAnnouncements from '../components/images/projectImages/mfsn/announcements.jpg'
+import recruitApplications from '../components/images/projectImages/recruitmentPlatform/applications.jpg'
+import recruitInvites from '../components/images/projectImages/recruitmentPlatform/interview-invites.jpg'
+import recruitSendInvites from '../components/images/projectImages/recruitmentPlatform/send-invites.jpg'
 
 export interface Project {
   name: string
@@ -44,11 +66,92 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'Brim',
+    type: 'app',
+    github: 'https://github.com/tiiffanyho/brim',
+    devpost: 'https://devpost.com/software/brim-2iphsr',
+    figma: 'https://www.figma.com/design/QvRq9gAVd5BlCUtOB9cTwG/Brim-hat?node-id=0-1&p=f&t=GKNN95b1F6sOxjzP-0',
+    description: 'A QNX-based Raspberry Pi wearable and companion iOS app that detect obstacles and people and speak directions, so blind and low-vision users can walk with confidence. Built at Hack Western 13 (MLH).',
+    tags: ['C++17', 'QNX', 'TensorFlow Lite', 'iOS', 'React Native', 'Expo', 'TypeScript', 'Figma'],
+    images: [brim, brimApp1, brimApp2, brimApp3, brimApp4, brimApp5, brimApp6, brimApp7, brimApp8],
+    designImages: [brimVision, brimScreens, brimLiveCamera],
+    video: 'https://www.youtube.com/watch?v=29WxZttRXc0',
+    whatItDoes: [
+      'Detects obstacles and people in real time from a wearable camera and guides blind users through alerts on their iPhone.',
+      'Prioritizes safety-critical alerts so the most urgent hazards always reach the user first.',
+      'The iPhone app speaks every warning and direction in the phone\'s own voice ("Chair ahead, move right"), even with the phone locked in a pocket.',
+      'Guided onboarding pairs the phone with the hat over local Wi-Fi using its address and a 6-digit PIN, then plays a test so users know they can hear Brim.',
+      'A Live screen shows what Brim sees (obstacle, people, path) and the next step; Settings let users choose how much Brim does, sensitivity, alert timing, voice speed and volume, and check hat health.',
+    ],
+    howBuilt: [
+      'C++17 pipeline on QNX running on a Raspberry Pi, with safety-prioritized alerts and non-blocking IPC.',
+      'Cut on-device detection latency from 360 ms to 75 ms per frame using EfficientDet-Lite0 with XNNPACK.',
+      'A watchdog process recovers the pipeline in 1.3 s if a component fails.',
+      'iOS app: Expo / React Native in TypeScript, using expo-speech for spoken alerts that keep working on the lock screen, plus vibration for safety warnings.',
+      'The app streams live events from the hat with automatic reconnects, a speech queue that puts safety alerts first, and settings that sync back to the hat.',
+      'Designed the app in Figma first, then built it with React Native\'s own components and tested on a real iPhone with Release builds that need no laptop.',
+      'Everything stays on the hat and phone: no cloud, no internet, no recording.',
+    ],
+  },
+  {
+    name: 'Mississippi Farm to School Network',
+    github: 'https://github.com/uwblueprint/mississippi-farm-to-school-network',
+    description: 'A full-stack, mobile-friendly platform built with UW Blueprint for the Mississippi Farm to School Network, a statewide non-profit connecting schools with local farmers.',
+    tags: ['SvelteKit', 'TypeScript', 'GraphQL', 'Express', 'Firebase', 'Firestore'],
+    images: [mfsnMap, mfsnFarmView, mfsnApproval, mfsnAdmin, mfsnAnnouncements],
+    inspiration:
+      'Schools that want fresh, local food often get lost in procurement, and small farmers struggle to reach them. The Mississippi Farm to School Network wanted one place to bring the two together and strengthen local food systems across the state.',
+    whatItDoes: [
+      'Helps schools find local agricultural producers and navigate buying from them.',
+      'Lets farmers create and manage farm profiles, with filters for distance, institution type, products and tags.',
+      'Gives the network\'s admins tools to manage accounts, farmer submissions and programs.',
+      'Promotes agricultural education while supporting local farmers and getting fresh food to students.',
+    ],
+  },
+  {
+    name: 'Blueprint Recruitment Platform',
+    github: 'https://github.com/uwblueprint/recruitment-platform',
+    description: 'UW Blueprint\'s internal tool for running its own recruitment, from reviewing applications to scheduling interviews.',
+    tags: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'Sequelize', 'PostgreSQL'],
+    images: [recruitApplications, recruitInvites, recruitSendInvites],
+    inspiration:
+      'Every term, UW Blueprint reviews a large wave of applications and runs interviews for them. The Internal Tools team is building a dedicated platform so reviewers and admins aren\'t juggling spreadsheets and messages to keep track of who is reviewing or interviewing whom.',
+    whatItDoes: [
+      'A personal homepage shows each signed-in member everything assigned to them, across Application Review, Interview Review and Interview Pairing, with status badges and links to each item.',
+      'An interview invites page for admins groups interviewers with their interviewees, split into "Ready for Invite" and "Invites Sent" tabs.',
+      'Expandable rows show interviewer avatars, availability, interviewees and roles, with search by interviewer name.',
+    ],
+  },
+  {
+    name: 'Coach Studio',
+    github: 'https://github.com/tiiffanyho/personal-trainer',
+    description: 'A desktop program builder for personal trainers and physios to plan strength and return-to-play programs, from weekly cycles down to every set, rep, and tempo.',
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'dnd-kit', 'Figma'],
+    images: [coachStudio, coachStudio1],
+    inspiration:
+      'My brother works as a physiotherapist, a personal trainer, and a hockey coach, and he was juggling all of those jobs, training plans, and clients across scattered spreadsheets and notes. I built Coach Studio to give him one place to organize everything, from an athlete\'s whole program down to every set and rep.',
+    whatItDoes: [
+      'Three-pane workspace: an exercise library, a session builder canvas, and an inspector for the selected exercise.',
+      'Plans programs as weeks → days → tiers → exercises, with draft, published, and deload weeks.',
+      'Drag exercises from the library into tiers and reorder them; supersets, per-set spreadsheets, and separate left/right targets with limb-symmetry tracking.',
+      'Live session metrics: estimated duration from tempo and rest, tier and exercise counts, and volume load resolved against each athlete\'s estimated 1RM.',
+      'Inspector covers tempo, prescription model (RPE, % 1RM, or velocity), a regression/progression chain with progress rules, and a clinical guardrail that flags pain and can auto-swap to a regression.',
+      'A ⌘K Quick Insert palette, keyboard shortcuts, undo/redo, light and dark themes, and autosave.',
+    ],
+    howBuilt: [
+      'Built from my Figma "Coach Studio & Program Builder" frames (dark and light) with Vite, React 19, and TypeScript.',
+      'Tailwind CSS v4 with design tokens for both themes defined once in CSS; status colours also carry an icon or dot so they never rely on hue alone.',
+      'Zustand store for app state, editing actions, undo/redo, and saving to localStorage.',
+      'dnd-kit for dragging exercises from the library and reordering within the session canvas.',
+      'Pure helper modules for session metrics (time under tension from tempo strings like "3-1-X-0"), search, and structure lookups.',
+    ],
+  },
+  {
     name: 'Receipt Jars',
     github: 'https://github.com/tiiffanyho/ReceiptJars',
     devpost: 'https://devpost.com/software/receiptjars',
-    description: 'AI budgeting tool that turns receipts into digital stickers for memory-keeping collages.',
-    tags: ['UX Design', 'Figma', 'TypeScript', 'CSS', 'React'],
+    description: 'AI budgeting tool that turns receipts into digital stickers for memory-keeping collages. Built at SheHacks 2026 (MLH).',
+    tags: ['React', 'TypeScript', 'Vite', 'Zustand', 'Gemini API', 'Figma'],
     images: [receiptJars, receiptJars1, receiptJars2, receiptJars3],
     video: 'https://www.youtube.com/watch?v=st5KmNxq5_c&t=1s',
     inspiration:
@@ -56,8 +159,12 @@ export const projects: Project[] = [
     whatItDoes:
       'ReceiptJars scans receipts and automatically categorizes purchases (groceries, gas, food, etc.), tracks spending, and transforms receipts into digital stickers. Users build collages from their sticker collection, mixing receipt stickers with photos, text, colors, and drawings to create memory capsules they can share.',
     howBuilt:
-      'Designed end-to-end in Figma, then built with React + TypeScript. Receipt parsing uses a lightweight OCR pipeline. Sticker generation is handled client-side with canvas APIs.',
-    builtWith: ['Gloriana Zheng', 'Abby Wang'],
+      [
+        'Designed end-to-end in Figma, then built with React, TypeScript, and Vite.',
+        'Uses the Gemini API to auto-extract purchase details (merchant, date, total, category, items) from uploaded receipts.',
+        'Generates category-level spending breakdowns and AI-driven budgeting insights and advice.',
+        'Zustand state management with a model fallback when the API rate limits.',
+      ],
   },
   {
     name: 'Rehably',
@@ -81,7 +188,6 @@ export const projects: Project[] = [
       'Data handling: Client-side storage for quick session caching and structured exports for clinician review.',
       'Design system: Reusable components styled consistently via styles.css to keep the experience accessible and responsive.',
     ],
-    builtWith: ['Gloriana Zheng', 'Ethan Zhang']
   },
   {
     name: 'StudySphere',
@@ -107,7 +213,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: 'CREATE Markham Website',
+    name: 'CREATE Markham',
     description: 'The official website for CREATE Markham, a youth-led non-profit council promoting change and leadership in the GTA community.',
     tags: ['Branding', 'Web', 'Javascript', 'CSS', 'Typescript', 'Figma', 'React'],
     github: 'https://github.com/CREATE-Conference/create-website',

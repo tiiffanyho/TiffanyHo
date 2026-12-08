@@ -237,7 +237,7 @@ function MediaCarousel({ project }: { project: Project }) {
 }
 
 /* ── design image carousel ──────────────────────────────── */
-function DesignCarousel({ images }: { images: string[] }) {
+export function DesignCarousel({ images }: { images: string[] }) {
   const [idx, setIdx] = useState(0)
   const total = images.length
   const prev = () => setIdx(i => (i - 1 + total) % total)
@@ -288,9 +288,16 @@ const slideVariants = {
 
 function AppMediaShowcase({ project }: { project: Project }) {
   const allPhones = (project.images ?? []).slice(1)
-  const phonePages = chunkArray(allPhones, PHONES_PER_PAGE)
-  const extras = project.designImages ?? []
-  const total = phonePages.length + extras.length
+  type AppSlide =
+    | { kind: 'video'; src: string }
+    | { kind: 'phones'; images: string[] }
+    | { kind: 'design'; src: string }
+  const slides: AppSlide[] = [
+    ...(project.video ? [{ kind: 'video' as const, src: project.video }] : []),
+    ...chunkArray(allPhones, PHONES_PER_PAGE).map(images => ({ kind: 'phones' as const, images })),
+    ...(project.designImages ?? []).map(src => ({ kind: 'design' as const, src })),
+  ]
+  const total = slides.length
   const [slide, setSlide] = useState(0)
   const [dir, setDir] = useState(1)
 
@@ -301,28 +308,32 @@ function AppMediaShowcase({ project }: { project: Project }) {
   const prev = () => go((slide - 1 + total) % total)
   const next = () => go((slide + 1) % total)
 
-  const isPhonePage = slide < phonePages.length
-  const slideKey = isPhonePage ? `phones-${slide}` : `design-${slide - phonePages.length}`
+  const current = slides[slide]
 
   return (
     <div className="app-media-showcase">
       <AnimatePresence mode="wait" custom={dir}>
         <motion.div
-          key={slideKey}
+          key={`${current.kind}-${slide}`}
           className="app-media-slide"
           custom={dir}
           variants={slideVariants}
           initial="enter" animate="center" exit="exit"
           transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
         >
-          {isPhonePage ? (
-            <PhoneShowcase images={phonePages[slide]} />
-          ) : (
-            <img
-              src={extras[slide - phonePages.length]}
-              alt={`design ${slide - phonePages.length + 1}`}
-              className="app-design-img"
+          {current.kind === 'phones' ? (
+            <PhoneShowcase images={current.images} />
+          ) : current.kind === 'video' && getYouTubeId(current.src) ? (
+            <iframe
+              className="pd-video pd-video--yt"
+              src={toEmbedUrl(current.src)}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
             />
+          ) : current.kind === 'video' ? (
+            <video src={current.src} className="pd-video" autoPlay muted loop playsInline />
+          ) : (
+            <img src={current.src} alt={`design ${slide + 1}`} className="app-design-img" />
           )}
         </motion.div>
       </AnimatePresence>
@@ -359,7 +370,7 @@ const PHONE_Y_OFFSETS = [
 ]
 
 function PhoneShowcase({ images }: { images: string[] }) {
-  const [active, setActive] = useState<number | null>(null)
+  const [, setActive] = useState<number | null>(null)
   const [spread, setSpread] = useState(false)
   const phones = images.slice(0, PHONES_PER_PAGE)
   const n = phones.length

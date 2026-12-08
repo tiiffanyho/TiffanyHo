@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9A8F7"/>
+      <stop offset="0.45" stop-color="#F6ECFB"/>
+      <stop offset="1" stop-color="#B79BF4"/>
+    </linearGradient>
+    <radialGradient id="glowL" cx="0.3" cy="0.55" r="0.35">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR" cx="0.76" cy="0.55" r="0.3">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crown" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#8A5CF6"/>
+      <stop offset="0.55" stop-color="#6A2FE0"/>
+      <stop offset="1" stop-color="#3F1A9B"/>
+    </linearGradient>
+    <linearGradient id="brim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7C46EE"/>
+      <stop offset="1" stop-color="#341583"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A1166"/>
+      <stop offset="1" stop-color="#1B0B45"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B1C55" stop-opacity="0.92"/>
+      <stop offset="0.5" stop-color="#5B3BB0" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#2B1C55" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F0FA"/>
+      <stop offset="1" stop-color="#CFC4E6"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="0.35" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#7DE3FF"/>
+      <stop offset="0.35" stop-color="#2B3A8C"/>
+      <stop offset="1" stop-color="#05061A"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3B1A8F" flood-opacity="0.28"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glowL)"/>
+  <rect width="1600" height="900" fill="url(#glowR)"/>
+
+  <!-- header -->
+  <text x="80" y="92" font-size="18" font-weight="700" letter-spacing="3" fill="#6A2FE0">CONCEPT · THE VISION</text>
+  <text x="80" y="146" font-size="50" font-weight="800" fill="#1E0F45">Brim, without limits</text>
+  <text x="80" y="184" font-size="21" fill="#4B3B78">Everything the hackathon prototype does, built into things people already wear.</text>
+
+  <!-- divider -->
+  <line x1="1000" y1="250" x2="1000" y2="800" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- ===================== CAP ===================== -->
+  <text x="160" y="268" font-size="15" font-weight="700" letter-spacing="2.5" fill="#6A2FE0">BRIM CAP</text>
+
+  <!-- ground shadow -->
+  <ellipse cx="520" cy="712" rx="330" ry="26" fill="#3B1A8F" opacity="0.18" filter="url(#soft)"/>
+
+  <g filter="url(#shadow)">
+    <!-- crown -->
+    <path d="M230 640 C220 470 320 360 470 352 C610 346 700 440 712 600 C640 628 330 650 230 640 Z" fill="url(#crown)"/>
+    <!-- panel seams -->
+    <path d="M470 352 C430 450 410 560 412 640" fill="none" stroke="#A98BFA" stroke-opacity="0.55" stroke-width="2.5"/>
+    <path d="M470 352 C560 440 600 530 612 622" fill="none" stroke="#A98BFA" stroke-opacity="0.55" stroke-width="2.5"/>
+    <!-- crown highlight -->
+    <path d="M300 520 C320 430 380 385 450 372" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round"/>
+    <!-- top button -->
+    <ellipse cx="470" cy="352" rx="18" ry="8" fill="#4A20B8"/>
+    <!-- band with haptic strip -->
+    <path d="M228 618 C340 630 600 616 712 590 L714 618 C600 646 340 660 230 648 Z" fill="url(#band)"/>
+    <g fill="#B794FF">
+      <rect x="300" y="634" width="26" height="6" rx="3"/>
+      <rect x="346" y="636" width="26" height="6" rx="3"/>
+      <rect x="392" y="637" width="26" height="6" rx="3"/>
+      <rect x="438" y="637" width="26" height="6" rx="3"/>
+      <rect x="484" y="636" width="26" height="6" rx="3"/>
+      <rect x="530" y="633" width="26" height="6" rx="3"/>
+    </g>
+    <!-- brim -->
+    <path d="M640 600 C760 572 880 590 950 640 C900 668 780 668 676 640 Z" fill="url(#brim)"/>
+    <path d="M660 604 C770 584 870 600 930 636" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3"/>
+    <!-- sensor bar in front of crown -->
+    <rect x="636" y="520" width="60" height="22" rx="11" fill="#0E0628" transform="rotate(-62 666 531)"/>
+    <circle cx="660" cy="520" r="5" fill="#7DE3FF" opacity="0.9"/>
+    <circle cx="672" cy="545" r="3.5" fill="#FF7AC6"/>
+    <!-- camera at brim tip -->
+    <circle cx="928" cy="642" r="13" fill="url(#lens)" stroke="#0E0628" stroke-width="3"/>
+    <circle cx="924" cy="638" r="3.5" fill="#FFFFFF" opacity="0.85"/>
+    <!-- bone conduction pad -->
+    <rect x="262" y="560" width="62" height="40" rx="18" fill="#1B0B45" stroke="#B794FF" stroke-width="2"/>
+    <g stroke="#B794FF" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M280 572 q-6 8 0 16"/>
+      <path d="M292 568 q-9 12 0 24"/>
+    </g>
+    <!-- usb-c / battery at back -->
+    <rect x="216" y="606" width="22" height="10" rx="5" fill="#0E0628"/>
+    <!-- status led -->
+    <circle cx="560" cy="470" r="6" fill="#E9DDFF"/>
+    <circle cx="560" cy="470" r="12" fill="#E9DDFF" opacity="0.3"/>
+  </g>
+
+  <!-- cap callouts -->
+  <g font-size="17" fill="#1E0F45">
+    <!-- camera -->
+    <line x1="928" y1="628" x2="928" y2="430" stroke="#6A2FE0" stroke-width="1.6"/>
+    <circle cx="928" cy="642" r="22" fill="none" stroke="#6A2FE0" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <text x="760" y="372" font-weight="700">Wide-angle camera</text>
+    <text x="760" y="396" fill="#4B3B78">tucked into the tip of the brim,</text>
+    <text x="760" y="418" fill="#4B3B78">invisible to everyone else</text>
+    <!-- depth sensor -->
+    <line x1="660" y1="520" x2="660" y2="300" stroke="#6A2FE0" stroke-width="1.6"/>
+    <circle cx="660" cy="520" r="5" fill="none" stroke="#6A2FE0" stroke-width="1.6"/>
+    <text x="672" y="286" font-weight="700">LiDAR depth sensor</text>
+    <text x="672" y="308" fill="#4B3B78">exact distance to every obstacle</text>
+    <!-- chip -->
+    <line x1="560" y1="458" x2="560" y2="290" stroke="#6A2FE0" stroke-width="1.6"/>
+    <text x="548" y="300" font-weight="700" text-anchor="end">On-device AI chip</text>
+    <text x="548" y="322" fill="#4B3B78" text-anchor="end">works offline, no phone needed</text>
+    <!-- bone conduction -->
+    <line x1="270" y1="580" x2="120" y2="580" stroke="#6A2FE0" stroke-width="1.6"/>
+    <text x="96" y="430" font-weight="700">Bone-conduction</text>
+    <text x="96" y="452" font-weight="700">audio</text>
+    <text x="96" y="476" fill="#4B3B78">ears stay open</text>
+    <text x="96" y="498" fill="#4B3B78">to the world</text>
+    <line x1="120" y1="580" x2="120" y2="508" stroke="#6A2FE0" stroke-width="1.6"/>
+    <!-- haptic band -->
+    <line x1="430" y1="646" x2="430" y2="770" stroke="#6A2FE0" stroke-width="1.6"/>
+    <text x="442" y="768" font-weight="700">Haptic band</text>
+    <text x="442" y="790" fill="#4B3B78">a buzz on the left or right points the way</text>
+    <!-- battery -->
+    <line x1="226" y1="616" x2="226" y2="720" stroke="#6A2FE0" stroke-width="1.6"/>
+    <text x="96" y="742" font-weight="700">All-day battery</text>
+    <text x="96" y="764" fill="#4B3B78">USB-C in the strap</text>
+  </g>
+
+  <!-- ===================== GLASSES ===================== -->
+  <text x="1060" y="268" font-size="15" font-weight="700" letter-spacing="2.5" fill="#6A2FE0">BRIM GLASSES</text>
+
+  <ellipse cx="1290" cy="640" rx="230" ry="18" fill="#3B1A8F" opacity="0.16" filter="url(#soft)"/>
+
+  <g filter="url(#shadow)">
+    <!-- temple arms (perspective) -->
+    <path d="M1078 486 L1050 470 L1050 482 L1076 500 Z" fill="#CFC4E6"/>
+    <path d="M1502 486 L1530 470 L1530 482 L1504 500 Z" fill="#CFC4E6"/>
+    <!-- frame -->
+    <path d="M1070 470 Q1070 456 1086 456 L1258 456 Q1276 456 1278 472 Q1290 488 1302 472 Q1304 456 1322 456 L1494 456 Q1510 456 1510 470 L1508 520 Q1500 600 1420 604 L1360 604 Q1300 600 1294 530 Q1290 510 1286 530 Q1280 600 1220 604 L1160 604 Q1080 600 1072 520 Z" fill="url(#frame)"/>
+    <!-- lenses -->
+    <path d="M1090 478 L1254 478 Q1266 478 1266 492 L1264 524 Q1258 584 1214 586 L1164 586 Q1098 584 1092 524 Z" fill="url(#glass)"/>
+    <path d="M1326 478 L1490 478 Q1488 478 1488 492 L1488 524 Q1482 584 1416 586 L1366 586 Q1322 584 1316 524 L1314 492 Q1314 478 1326 478 Z" fill="url(#glass)"/>
+    <!-- lens shine -->
+    <path d="M1110 500 L1150 500 L1118 560 L1100 548 Z" fill="#FFFFFF" opacity="0.18"/>
+    <path d="M1346 500 L1386 500 L1354 560 L1336 548 Z" fill="#FFFFFF" opacity="0.18"/>
+    <!-- stereo cameras -->
+    <circle cx="1088" cy="466" r="9" fill="url(#lens)" stroke="#0E0628" stroke-width="2.5"/>
+    <circle cx="1492" cy="466" r="9" fill="url(#lens)" stroke="#0E0628" stroke-width="2.5"/>
+    <!-- bridge depth sensor -->
+    <rect x="1276" y="460" width="28" height="9" rx="4.5" fill="#0E0628"/>
+    <circle cx="1290" cy="464.5" r="2.5" fill="#FF7AC6"/>
+  </g>
+
+  <!-- side view of arm with speaker -->
+  <g filter="url(#shadow)">
+    <path d="M1150 706 L1430 706 Q1470 706 1486 736 Q1494 756 1480 760 Q1466 744 1440 726 L1150 726 Q1140 716 1150 706 Z" fill="url(#frame)"/>
+    <rect x="1330" y="709" width="54" height="14" rx="7" fill="#1B0B45"/>
+    <g stroke="#B794FF" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M1344 712 v8"/><path d="M1354 711 v10"/><path d="M1364 711 v10"/><path d="M1374 712 v8"/>
+    </g>
+    <rect x="1190" y="711" width="80" height="10" rx="5" fill="#E9DDFF" stroke="#B794FF" stroke-width="1.5"/>
+  </g>
+
+  <!-- glasses callouts -->
+  <g font-size="17" fill="#1E0F45">
+    <line x1="1088" y1="456" x2="1088" y2="340" stroke="#6A2FE0" stroke-width="1.6"/>
+    <line x1="1492" y1="456" x2="1492" y2="340" stroke="#6A2FE0" stroke-width="1.6"/>
+    <line x1="1088" y1="340" x2="1492" y2="340" stroke="#6A2FE0" stroke-width="1.6"/>
+    <text x="1290" y="306" font-weight="700" text-anchor="middle">Stereo cameras in both hinges</text>
+    <text x="1290" y="328" fill="#4B3B78" text-anchor="middle">3D depth like human eyes</text>
+    <line x1="1290" y1="460" x2="1290" y2="392" stroke="#6A2FE0" stroke-width="1.6"/>
+    <circle cx="1290" cy="392" r="3" fill="#6A2FE0"/>
+    <text x="1300" y="386" fill="#4B3B78" font-size="15">+ depth sensor in the bridge</text>
+
+    <line x1="1357" y1="726" x2="1357" y2="790" stroke="#6A2FE0" stroke-width="1.6"/>
+    <text x="1370" y="790" font-weight="700">Open-ear speakers</text>
+    <text x="1370" y="812" fill="#4B3B78">aimed at the ear</text>
+    <line x1="1230" y1="721" x2="1230" y2="790" stroke="#6A2FE0" stroke-width="1.6"/>
+    <text x="1060" y="790" font-weight="700">Touch strip</text>
+    <text x="1060" y="812" fill="#4B3B78">tap to repeat, swipe for volume</text>
+  </g>
+
+  <!-- footer -->
+  <text x="80" y="866" font-size="15" fill="#4B3B78">Same Brim app and voice on both · switch between hat and glasses any time</text>
+  <text x="1520" y="866" font-size="15" fill="#4B3B78" text-anchor="end">Concept render, not the current prototype</text>
+</svg>
