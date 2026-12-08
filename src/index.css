@@ -1470,6 +1470,8 @@ body {
 .desk-travel-when { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #b0645f; }
 .desk-travel-note { font-family: var(--font-hand); font-size: 18px; line-height: 1.15; color: #4a3a26; margin: 0 0 8px; }
 .desk-travel-photos { columns: 3 160px; column-gap: 10px; }
+/* small trips: two wider columns so the photos fill the card evenly */
+.desk-travel-photos--few { columns: 2; }
 .desk-travel-photo {
   display: block;
   width: 100%;

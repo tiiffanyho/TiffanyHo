@@ -355,7 +355,7 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
                       {trips[tripIdx].note}
                     </p>
                   )}
-                  <div className="desk-travel-photos" key={tripIdx}>
+                  <div className={`desk-travel-photos${trips[tripIdx].photos.length <= 4 ? ' desk-travel-photos--few' : ''}`} key={tripIdx}>
                     {trips[tripIdx].photos.map((ph, i) => (
                       <motion.button
                         key={ph.src}
