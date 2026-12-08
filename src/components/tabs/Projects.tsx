@@ -236,41 +236,6 @@ function MediaCarousel({ project }: { project: Project }) {
   )
 }
 
-/* ── design image carousel ──────────────────────────────── */
-export function DesignCarousel({ images }: { images: string[] }) {
-  const [idx, setIdx] = useState(0)
-  const total = images.length
-  const prev = () => setIdx(i => (i - 1 + total) % total)
-  const next = () => setIdx(i => (i + 1) % total)
-
-  return (
-    <div className="pd-carousel" style={{ marginTop: 32 }}>
-      <div className="design-carousel-label">Component Design</div>
-      <img
-        key={idx}
-        src={images[idx]}
-        alt={`design ${idx + 1}`}
-        className="pd-img"
-      />
-      {total > 1 && (
-        <>
-          <button className="pd-arrow pd-arrow--left" onClick={prev}>‹</button>
-          <button className="pd-arrow pd-arrow--right" onClick={next}>›</button>
-          <div className="pd-dots">
-            {images.map((_, i) => (
-              <button
-                key={i}
-                className={`pd-dot ${i === idx ? 'pd-dot--active' : ''}`}
-                onClick={() => setIdx(i)}
-              />
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
-
 /* ── unified app media (phones + design images) ─────────── */
 const PHONES_PER_PAGE = 5
 
