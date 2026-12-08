@@ -155,6 +155,13 @@ interface Props {
 export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
   const boxRef = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState<string | null>(null)
+  // a short grace period on leave, so the mouse can move from an object up onto its label
+  const leaveTimer = useRef<number | undefined>(undefined)
+  const enter = (id: string) => { window.clearTimeout(leaveTimer.current); setHovered(id) }
+  const leave = (id: string) => {
+    window.clearTimeout(leaveTimer.current)
+    leaveTimer.current = window.setTimeout(() => setHovered(cur => (cur === id ? null : cur)), 160)
+  }
   const [infoOpen, setInfoOpen] = useState(false)
   const [popup, setPopup] = useState<'me' | 'travel' | null>(null)
   const [tripIdx, setTripIdx] = useState(0)
@@ -240,8 +247,8 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
                   className="desk-hit"
                   aria-label={`${h.object}: ${labelFor(h)}`}
                   style={{ ...boxStyle(pts, sc), clipPath: clipFor(pts) }}
-                  onMouseEnter={() => { setHovered(h.id); if (h.action === 'theme') setWarm(true) }}
-                  onMouseLeave={() => setHovered(cur => (cur === h.id ? null : cur))}
+                  onMouseEnter={() => { enter(h.id); if (h.action === 'theme') setWarm(true) }}
+                  onMouseLeave={() => leave(h.id)}
                   onPointerDown={() => h.action === 'theme' && setWarm(true)}
                   onFocus={() => { setHovered(h.id); if (h.action === 'theme') setWarm(true) }}
                   onBlur={() => setHovered(cur => (cur === h.id ? null : cur))}
@@ -255,7 +262,14 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
                   top: `${(all.y / sc.h) * 100}%`,
                   // keep tags near the left edge inside the picture
                   translate: tagX < sc.w * 0.15 ? '-15% -100%' : undefined,
+                  // the label is clickable too, while it's showing
+                  pointerEvents: active ? 'auto' : 'none',
+                  cursor: 'pointer',
                 }}
+                aria-hidden="true"
+                onMouseEnter={() => enter(h.id)}
+                onMouseLeave={() => leave(h.id)}
+                onClick={() => act(h.action)}
                 initial={false}
                 animate={active ? { opacity: 1, y: -10 } : { opacity: 0, y: 0 }}
                 transition={{ duration: 0.18 }}
