@@ -3,7 +3,7 @@ export default function StatusBar() {
     <div className="status-bar">
       <div className="status-left">
         <span className="status-dot" />
-        <span className="status-text">Seeking Summer 2027 Internships</span>
+        <span className="status-text">Seeking Summer 2027<br />Internships</span>
       </div>
       <div className="status-icons">
         {/* LinkedIn */}
