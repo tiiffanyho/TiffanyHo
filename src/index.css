@@ -280,9 +280,9 @@ body {
 
 .status-text {
   font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: 0.15em;
+  font-size: 9.5px;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-black);
 }
