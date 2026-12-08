@@ -32,7 +32,7 @@ export default function App() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        <LeftPanel dark={dark} onToggle={() => setDark(d => !d)} />
+        <LeftPanel />
         <div className="resize-handle" />
         <RightPanel
           activeTab={activeTab}

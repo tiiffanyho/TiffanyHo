@@ -2,26 +2,6 @@
 @import './styles/components.css';
 @import './styles/terminal.css';
 
-/* ── theme toggle inside status bar ── */
-.status-theme-btn {
-  display: flex;
-  align-items: center;
-  background: none;
-  border: none;
-  padding: 0;
-  color: var(--color-black);
-  opacity: 0.6;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.status-theme-btn:hover { opacity: 1; }
-
-.status-theme-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
 /* ─────────────────────────────────────────────────────────────
    GLOBAL RESET & BASE
    ───────────────────────────────────────────────────────────── */
@@ -408,6 +388,14 @@ body {
   border-top: 1px solid var(--color-border);
 }
 .tab-terminal .tab-label { font-family: var(--font-terminal); }
+
+/* light / night toggle at the foot of the tab strip */
+.tab-theme {
+  padding: 16px 0 4px;
+  color: var(--color-text-mid);
+}
+.tab-theme:hover { color: var(--color-black); background: transparent; }
+.tab-theme svg { width: 17px; height: 17px; }
 
 /* ─────────────────────────────────────────────────────────────
    TAB CONTENT

@@ -2,19 +2,14 @@ import StatusBar from './StatusBar'
 import Typewriter from './Typewriter'
 import ExperienceMarquee from './ExperienceMarquee'
 
-interface Props {
-  dark: boolean
-  onToggle: () => void
-}
-
-export default function LeftPanel({ dark, onToggle }: Props) {
+export default function LeftPanel() {
   return (
     <div className="left-col">
 
       {/* top card — name + philosophy */}
       <div className="card card-top">
         <h1 className="name">Tiffany<br />Ho</h1>
-        <StatusBar dark={dark} onToggle={onToggle} />
+        <StatusBar />
         <p className="philosophy-label">about me</p>
         <Typewriter />
         <ExperienceMarquee />
