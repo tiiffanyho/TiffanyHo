@@ -2,14 +2,12 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import LeftPanel from './components/LeftPanel'
 import RightPanel from './components/RightPanel'
-import LandingTerminal from './components/LandingTerminal'
 import TerminalModal from './components/TerminalModal'
 
-const TAB_ORDER = ['home', 'experience', 'projects']
+const TAB_ORDER = ['home', 'experience', 'projects', 'passions']
 
 export default function App() {
   const [dark, setDark] = useState(false)
-  const [entered, setEntered] = useState(false)
   const [terminalOpen, setTerminalOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('home')
   const [direction, setDirection] = useState(0)
@@ -28,27 +26,23 @@ export default function App() {
 
   return (
     <>
-      {!entered ? (
-        <div style={{ height: '100%' }}>
-          <LandingTerminal onEnter={() => setEntered(true)} />
-        </div>
-      ) : (
-        <motion.div
-          className="site-shell"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <LeftPanel dark={dark} onToggle={() => setDark(d => !d)} />
-          <div className="resize-handle" />
-          <RightPanel
-            activeTab={activeTab}
-            direction={direction}
-            onNavigate={navigate}
-            onOpenTerminal={() => setTerminalOpen(true)}
-          />
-        </motion.div>
-      )}
+      <motion.div
+        className="site-shell"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        <LeftPanel dark={dark} onToggle={() => setDark(d => !d)} />
+        <div className="resize-handle" />
+        <RightPanel
+          activeTab={activeTab}
+          direction={direction}
+          onNavigate={navigate}
+          onOpenTerminal={() => setTerminalOpen(true)}
+          dark={dark}
+          onToggleTheme={() => setDark(d => !d)}
+        />
+      </motion.div>
 
       {terminalOpen && (
         <TerminalModal

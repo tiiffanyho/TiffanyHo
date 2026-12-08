@@ -1,12 +1,15 @@
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Home from './tabs/Home'
 import Experience from './tabs/Experience'
 import Projects from './tabs/Projects'
+import Passions from './tabs/Passions'
 
 const TABS = [
   { id: 'home',       label: 'Home' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects',   label: 'Projects' },
+  { id: 'passions',   label: 'Passions' },
 ]
 
 const pageFlipVariants = {
@@ -15,20 +18,29 @@ const pageFlipVariants = {
   exit:   (dir: number) => ({ rotateY: dir > 0 ? -70 : 70, opacity: 0, scale: 0.94 }),
 }
 
-const COMPONENTS: Record<string, React.ReactNode> = {
-  home:       <Home />,
-  experience: <Experience />,
-  projects:   <Projects />,
-}
 
 interface Props {
   activeTab: string
   direction: number
   onNavigate: (id: string) => void
   onOpenTerminal: () => void
+  dark: boolean
+  onToggleTheme: () => void
 }
 
-export default function RightPanel({ activeTab, direction, onNavigate, onOpenTerminal }: Props) {
+export default function RightPanel({ activeTab, direction, onNavigate, onOpenTerminal, dark, onToggleTheme }: Props) {
+  // clicking the tab you're already on resets it (e.g. closes an open project)
+  const [resets, setResets] = useState(0)
+  const panelRef = useRef<HTMLDivElement>(null)
+  function selectTab(id: string) {
+    if (id === activeTab) {
+      setResets(r => r + 1)
+      panelRef.current?.scrollTo({ top: 0 })
+    } else {
+      onNavigate(id)
+    }
+  }
+
   return (
     <main className="right-panel">
 
@@ -38,7 +50,7 @@ export default function RightPanel({ activeTab, direction, onNavigate, onOpenTer
           <button
             key={tab.id}
             className={`tab ${activeTab === tab.id ? 'active' : ''}`}
-            onClick={() => onNavigate(tab.id)}
+            onClick={() => selectTab(tab.id)}
           >
             {activeTab === tab.id && (
               <motion.div
@@ -64,7 +76,8 @@ export default function RightPanel({ activeTab, direction, onNavigate, onOpenTer
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={activeTab}
-            className="tab-panel"
+            ref={panelRef}
+            className={`tab-panel${activeTab === 'home' ? ' tab-panel--bleed' : ''}`}
             custom={direction}
             variants={pageFlipVariants}
             initial="enter"
@@ -73,7 +86,10 @@ export default function RightPanel({ activeTab, direction, onNavigate, onOpenTer
             transition={{ duration: 0.42, ease: [0.4, 0, 0.2, 1] }}
             style={{ transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
           >
-            {COMPONENTS[activeTab]}
+            {activeTab === 'home' && <Home key={resets} onNavigate={onNavigate} dark={dark} onToggleTheme={onToggleTheme} />}
+            {activeTab === 'experience' && <Experience key={resets} />}
+            {activeTab === 'projects' && <Projects key={resets} />}
+            {activeTab === 'passions' && <Passions key={resets} />}
           </motion.div>
         </AnimatePresence>
       </div>
