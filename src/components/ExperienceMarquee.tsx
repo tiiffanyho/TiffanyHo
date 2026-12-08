@@ -12,7 +12,14 @@ export default function ExperienceMarquee() {
       <div className="exp-marquee-track">
         {items.map((item, i) => (
           <div className="exp-marquee-item" key={i}>
-            {item.logo && <img src={item.logo} alt="" className="exp-marquee-logo" />}
+            {item.logo && (
+              <img
+                src={item.logo}
+                alt=""
+                className="exp-marquee-logo"
+                style={item.logoSize ? { width: item.logoSize / 2 } : undefined}
+              />
+            )}
             <span className="exp-marquee-name">{shortName(item.company)}</span>
           </div>
         ))}

@@ -1,5 +1,6 @@
 import shsmLogo from '../components/images/logos/shsmIcon.png'
 import createLogo from '../components/images/logos/createIcon.png'
+import rougeCampsLogo from '../components/images/logos/rougeCampsIcon.png'
 import abDanceLogo from '../components/images/logos/abDanceIcon.png'
 
 export interface CommunityItem {
@@ -12,7 +13,7 @@ export interface CommunityItem {
 
 export const community: CommunityItem[] = [
   {
-    role: 'Software Developer/Technology Lead',
+    role: 'Executive Technology Chairperson',
     org: 'CREATE Markham · Non-profit Organization',
     location: 'Greater Toronto Area, ON',
     date: 'Jul 2022 - Aug 2025',
@@ -24,6 +25,13 @@ export const community: CommunityItem[] = [
     location: 'Markham, ON',
     date: 'Jun 2023 - Jun 2025',
     logo: shsmLogo,
+  },
+  {
+    role: 'Camp Counsellor',
+    org: 'Rouge Camps',
+    location: 'Greater Toronto Area, ON',
+    date: 'Summer 2024',
+    logo: rougeCampsLogo,
   },
   {
     role: 'Dance Teacher Assistant & Summer camp Counsellor',

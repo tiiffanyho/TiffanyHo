@@ -577,6 +577,32 @@ body {
   gap: 8px;
 }
 
+.sb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 24px 20px 24px;
+}
+
+.sb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-mid);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.sb-link:hover {
+  border-color: var(--color-blue);
+  color: var(--color-blue);
+}
+
 .sb-bullets li {
   display: flex;
   gap: 10px;
@@ -1262,4 +1288,19 @@ body {
   .tab-panel     { padding: 28px 24px 48px; }
   .exp-entry     { grid-template-columns: 1fr; gap: 4px; }
   .projects-grid { grid-template-columns: 1fr; }
+}
+
+/* Dark mode: "multiply" (used to drop the logos' white backgrounds on the cream theme)
+   turns them near-black on a dark page, so set them on a small cream tile instead. */
+[data-theme="dark"] .sb-logo,
+[data-theme="dark"] .exp-marquee-logo {
+  mix-blend-mode: normal;
+  background: #f4ede1;
+  border-radius: 10px;
+  padding: 5px;
+  box-sizing: border-box;
+}
+[data-theme="dark"] .exp-marquee-logo {
+  border-radius: 5px;
+  padding: 2px;
 }
