@@ -27,7 +27,7 @@ export default function LeftPanel({ dark, onToggle }: Props) {
             <span className="tagline-blue">Big ideas</span> start with a simple hello.
           </p>
           <div className="tagline-right">
-            <p className="tagline-sub">Let's build something <strong>bold</strong> together.</p>
+            <p className="tagline-sub">Let's build something together.</p>
             <a className="contact-btn" href="mailto:tiffanyho0903@gmail.com">Contact Me</a>
           </div>
         </div>

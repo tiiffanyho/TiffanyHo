@@ -38,7 +38,7 @@ const ABOUT_LINES = [
 ]
 
 const LINKS_LINES = [
-  'LinkedIn   linkedin.com/in/tiffany-ho-8158442b7',
+  'LinkedIn   linkedin.com/in/tiffanych',
   'GitHub     github.com/tiiffanyho',
   'Email      tiffanyho0903@gmail.com',
 ]
