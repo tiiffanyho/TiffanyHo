@@ -146,6 +146,15 @@ body {
   margin-bottom: 18px;
 }
 
+/* the name is a gouache painting cut out of its paper */
+.name-img {
+  display: block;
+  width: min(100%, 330px);
+  height: auto;
+  margin-left: -3px;
+}
+[data-theme="dark"] .name-img { filter: invert(1) hue-rotate(180deg) sepia(0.2) brightness(0.95); }
+
 .philosophy-label {
   font-family: var(--font-hand);
   font-size: 16px;

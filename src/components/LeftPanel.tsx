@@ -2,6 +2,7 @@ import StatusBar from './StatusBar'
 import Typewriter from './Typewriter'
 import ExperienceMarquee from './ExperienceMarquee'
 import MusicPlayer from './MusicPlayer'
+import namePainted from './images/home/name-painted.png'
 import resumePdf from './images/resume/TiffanyHoResume.pdf?url'
 
 export default function LeftPanel() {
@@ -10,7 +11,9 @@ export default function LeftPanel() {
 
       {/* top card — name + philosophy */}
       <div className="card card-top">
-        <h1 className="name">Tiffany<br />Ho</h1>
+        <h1 className="name">
+          <img className="name-img" src={namePainted} alt="Tiffany Ho" />
+        </h1>
         <StatusBar />
         <p className="philosophy-label">about me</p>
         <Typewriter />
