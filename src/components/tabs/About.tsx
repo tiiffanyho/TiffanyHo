@@ -29,6 +29,7 @@ export default function About({ onNavigate, onOpenProject }: Props) {
           I study Systems Design Engineering at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
           Rich Media in Toronto.
         </p>
+        <DrawnLine className="ab-line" />
         </div>
         </div>
 
@@ -44,8 +45,6 @@ export default function About({ onNavigate, onOpenProject }: Props) {
           gymnastics, and now it&rsquo;s hiking and snowboarding. Lately I&rsquo;ve been building at the spot where{' '}
           <span className="ab-hl ab-hl--accent">tech meets wellness</span>.
         </p>
-
-        <DrawnLine className="ab-line" />
 
         <div className="ab-projects">
           {WELLNESS.map(w => {

@@ -2,13 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 
 /**
- * A single hand-drawn-looking line (a wave, a big loop, then a little loop) that draws
+ * A single hand-drawn-looking line that waves in, draws a lightbulb, and waves out, that draws
  * itself in from left to right the first time it scrolls into view.
  */
 const PATH =
-  'M0,128 C70,138 120,66 205,58 C290,50 318,104 338,146 C362,196 468,194 516,134 ' +
-  'C552,90 544,36 503,42 C462,48 466,112 542,120 C620,128 702,96 780,100 ' +
-  'C842,104 862,152 830,168 C794,184 776,122 830,106 C880,92 940,100 1000,94'
+  // a loose wave in from the left…
+  'M0,170 C50,178 90,128 150,134 C210,140 240,186 300,180 C340,176 372,158 392,148 ' +
+  // …up the left side of the neck and round the glass of the bulb…
+  'C404,142 414,140 418,132 C404,116 384,98 384,76 A56,56 0 1 1 496,76 C496,98 476,116 462,132 ' +
+  // …a curly filament dipping into the glass and back out…
+  'C452,118 452,100 462,92 C474,82 462,64 448,72 C434,80 446,98 432,104 C420,110 412,92 424,84 ' +
+  // …down the screw base in three rungs to the tip…
+  'C430,104 424,124 418,136 L462,136 L462,148 L418,148 L418,160 L462,160 L452,172 L428,172 ' +
+  // …and away to the right in a lazy wave.
+  'C436,184 470,190 506,180 C548,168 572,176 600,170'
 
 export default function DrawnLine({ className = '' }: { className?: string }) {
   const ref = useRef<SVGSVGElement>(null)
@@ -28,7 +35,7 @@ export default function DrawnLine({ className = '' }: { className?: string }) {
   }, [])
 
   return (
-    <svg ref={ref} className={`drawn-line ${className}`} viewBox="0 0 1000 210" aria-hidden="true">
+    <svg ref={ref} className={`drawn-line ${className}`} viewBox="0 0 600 200" aria-hidden="true">
       <motion.path
         d={PATH}
         fill="none"
