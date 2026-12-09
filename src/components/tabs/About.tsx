@@ -40,7 +40,7 @@ export default function About({ onNavigate, onOpenProject }: Props) {
         <p className="ab-p">
           I&rsquo;ve always liked <span className="ab-hl ab-hl--green">making things</span>. I&rsquo;ll test a recipe
           five times until it&rsquo;s right, paint in{' '}
-          <Note tip="the name at the top of this page is one of my gouache paintings">gouache</Note> when I need to
+          gouache when I need to
           slow down, and get way too into turning a messy problem into something that looks good and actually works.
         </p>
 
