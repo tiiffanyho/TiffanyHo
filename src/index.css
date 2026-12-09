@@ -1814,6 +1814,8 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   color: #1f1a16;
 }
 .ab-exp-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+.ab-proj-thumb img { object-fit: cover; padding: 0; }
+.ab-projects { margin: 4px 0 0; }
 .ab-exp-company { font-family: var(--font-head); font-size: 21px; color: var(--color-black); }
 .ab-exp-role { font-family: var(--font-body); font-size: 16px; color: var(--color-text-muted); }
 

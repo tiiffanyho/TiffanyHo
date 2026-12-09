@@ -414,8 +414,8 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
 }
 
 /* ── main tab ────────────────────────────────────────────── */
-export default function Projects() {
-  const [selected, setSelected] = useState<Project | null>(null)
+export default function Projects({ open }: { open?: string | null }) {
+  const [selected, setSelected] = useState<Project | null>(() => projects.find(p => p.name === open) ?? null)
 
   return (
     <div>

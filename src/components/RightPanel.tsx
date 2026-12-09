@@ -32,8 +32,11 @@ interface Props {
 export default function RightPanel({ activeTab, direction, onNavigate, dark, onToggleTheme }: Props) {
   // clicking the tab you're already on resets it (e.g. closes an open project)
   const [resets, setResets] = useState(0)
+  // a project to open straight away when About Me links to it
+  const [projectToOpen, setProjectToOpen] = useState<string | null>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   function selectTab(id: string) {
+    setProjectToOpen(null)
     if (id === activeTab) {
       setResets(r => r + 1)
       panelRef.current?.scrollTo({ top: 0 })
@@ -102,9 +105,9 @@ export default function RightPanel({ activeTab, direction, onNavigate, dark, onT
             style={{ transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
           >
             {activeTab === 'home' && <Home key={resets} onNavigate={onNavigate} dark={dark} onToggleTheme={onToggleTheme} />}
-            {activeTab === 'about' && <About key={resets} onNavigate={onNavigate} />}
+            {activeTab === 'about' && <About key={resets} onNavigate={onNavigate} onOpenProject={name => { setProjectToOpen(name); onNavigate('projects') }} />}
             {activeTab === 'experience' && <Experience key={resets} />}
-            {activeTab === 'projects' && <Projects key={resets} />}
+            {activeTab === 'projects' && <Projects key={resets} open={projectToOpen} />}
             {activeTab === 'passions' && <Passions key={resets} />}
           </motion.div>
         </AnimatePresence>

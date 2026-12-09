@@ -1,5 +1,13 @@
 import type { ReactNode } from 'react'
 import { experiences } from '../../data/experience'
+import { projects } from '../../data/projects'
+
+/** The projects at the spot where tech meets wellness, in my own words. */
+const WELLNESS = [
+  { name: 'Rehably', line: 'a physio exercise-correction tool' },
+  { name: 'Coach Studio', line: 'a training app for my brother (he’s a personal trainer)' },
+  { name: 'Brim', line: 'a wearable that helps blind users understand what’s around them' },
+]
 
 /** A phrase with a dashed underline that shows a little note on hover (or keyboard focus). */
 function Note({ tip, children }: { tip: string; children: ReactNode }) {
@@ -12,10 +20,11 @@ function Note({ tip, children }: { tip: string; children: ReactNode }) {
 
 interface Props {
   onNavigate: (id: string) => void
+  onOpenProject: (name: string) => void
 }
 
 /** The longer "about me": a few paragraphs in my own words, then where I've worked. */
-export default function About({ onNavigate }: Props) {
+export default function About({ onNavigate, onOpenProject }: Props) {
   return (
     <div className="ab">
       <section aria-label="About me">
@@ -38,10 +47,24 @@ export default function About({ onNavigate }: Props) {
         <p className="ab-p">
           When I&rsquo;m not building, I&rsquo;m usually outside or holding a coffee. I grew up doing dance and
           gymnastics, and now it&rsquo;s hiking and snowboarding. Lately I&rsquo;ve been building at the spot where{' '}
-          <span className="ab-hl ab-hl--accent">tech meets wellness</span>: a physio exercise-correction tool, a
-          training app for my brother (he&rsquo;s a personal trainer), and a wearable that helps blind users
-          understand what&rsquo;s around them.
+          <span className="ab-hl ab-hl--accent">tech meets wellness</span>.
         </p>
+
+        <ul className="ab-exp ab-projects">
+          {WELLNESS.map(w => {
+            const p = projects.find(x => x.name === w.name)
+            if (!p) return null
+            return (
+              <li key={w.name}>
+                <button type="button" className="ab-exp-row" onClick={() => onOpenProject(w.name)}>
+                  <span className="ab-exp-logo ab-proj-thumb">{p.images?.[0] ? <img src={p.images[0]} alt="" /> : p.name[0]}</span>
+                  <span className="ab-exp-company">{p.name}</span>
+                  <span className="ab-exp-role">{w.line}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
       </section>
 
       <section aria-label="Experience">
