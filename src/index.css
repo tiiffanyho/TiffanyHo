@@ -1862,14 +1862,14 @@ body {
 .card-top .tw-block { margin-top: 14px; }
 
 /* About Me: photo on the left, story on the right */
-.ab-intro { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 44px; align-items: end; margin-bottom: 40px; }
+.ab-intro { display: grid; grid-template-columns: minmax(180px, 250px) 1fr; gap: 48px; align-items: center; margin-bottom: 40px; }
 /* the first paragraph reads as a big opening line, sitting on the photo's baseline */
 .ab-story .ab-p {
   font-family: var(--font-head);
-  font-size: clamp(24px, 2.4vw, 34px);
-  line-height: 1.3;
+  font-size: clamp(21px, 1.9vw, 27px);
+  line-height: 1.45;
   color: var(--color-black);
-  max-width: 22ch;
+  max-width: 34ch;
 }
 .ab-story .ab-p .ab-uw { font-weight: inherit; font-style: italic; color: var(--color-brown, #8a5a2b); }
 .ab-story .ab-p { margin: 0; }
