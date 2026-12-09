@@ -1862,10 +1862,11 @@ body {
 .card-top .tw-block { margin-top: 14px; }
 
 /* About Me: photo on the left, story on the right */
-.ab-intro { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 44px; align-items: end; margin-bottom: 40px; }
+.ab-intro { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 44px; align-items: start; margin-bottom: 40px; }
 /* photo on the right, the opening line on the left */
 .ab-intro .ab-photo { order: 2; }
-@media (min-width: 761px) { .ab-intro { grid-template-columns: 1fr minmax(200px, 300px); } }
+/* the line sits at the top, with the photo right beside it */
+@media (min-width: 761px) { .ab-intro { grid-template-columns: auto minmax(200px, 300px); justify-content: start; } }
 /* the first paragraph reads as a big opening line, sitting on the photo's baseline */
 .ab-story .ab-p {
   font-family: var(--font-head);
