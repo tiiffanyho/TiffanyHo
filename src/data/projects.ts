@@ -45,6 +45,7 @@ import mfsnAnnouncements from '../components/images/projectImages/mfsn/announcem
 import recruitApplications from '../components/images/projectImages/recruitmentPlatform/applications.jpg'
 import recruitInvites from '../components/images/projectImages/recruitmentPlatform/interview-invites.jpg'
 import recruitSendInvites from '../components/images/projectImages/recruitmentPlatform/send-invites.jpg'
+import recruitTeam from '../components/images/projectImages/recruitmentPlatform/blueprint-team.jpg'
 
 export interface Project {
   name: string
@@ -138,8 +139,9 @@ export const projects: Project[] = [
     github: 'https://github.com/uwblueprint/recruitment-platform',
     description: 'UW Blueprint\'s internal tool for running its own recruitment, from reviewing applications to scheduling interviews.',
     tags: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'Sequelize', 'PostgreSQL'],
-    images: [recruitApplications, recruitInvites, recruitSendInvites],
+    images: [recruitTeam, recruitApplications, recruitInvites, recruitSendInvites],
     imageAlts: [
+      'UW Blueprint team photo in front of a large "blueprint" wordmark, tinted blue',
       'Design applications table with reviewer scores and review statuses',
       'Interview invites page grouping interviewer pairs with their interviewees',
       'Confirmation dialog for sending interview invite emails',
