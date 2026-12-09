@@ -11,10 +11,10 @@ import fruit from './images/collage/fruit.png'
  * edges) and its tilt. Later stickers sit on top of earlier ones.
  */
 const STICKERS = [
-  { title: 'coffee', src: coffee, alt: 'Sticker of an iced latte with a glass straw', x: 13, top: 14, h: 66, maxW: 54, rotate: -5 },
-  { title: 'fruit', src: fruit, alt: 'Round sticker of a wooden bowl of fresh fruit', x: 86, top: 30, h: 46, maxW: 34, rotate: 5 },
-  { title: 'nature', src: nature, alt: 'Arch-shaped sticker of a big oak tree in a summer meadow', x: 37, top: 0, h: 70, maxW: 56, rotate: 3 },
-  { title: 'fashion', src: fashion, alt: 'Sticker of a hand holding burgundy slingback heels with bows', x: 62, top: 8, h: 62, maxW: 50, rotate: -4 },
+  { title: 'coffee', src: coffee, alt: 'Sticker of an iced latte with a glass straw', x: 13, top: 12, h: 84, maxW: 56, rotate: -5 },
+  { title: 'fruit', src: fruit, alt: 'Round sticker of a wooden bowl of fresh fruit', x: 86, top: 40, h: 54, maxW: 36, rotate: 5 },
+  { title: 'nature', src: nature, alt: 'Arch-shaped sticker of a big oak tree in a summer meadow', x: 36, top: 0, h: 90, maxW: 58, rotate: 3 },
+  { title: 'fashion', src: fashion, alt: 'Sticker of a hand holding burgundy slingback heels with bows', x: 62, top: 8, h: 80, maxW: 52, rotate: -4 },
 ]
 
 export default function LeftCollage() {

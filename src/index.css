@@ -1926,11 +1926,12 @@ body {
 /* ── sticker collage of things I love, filling the spare space in the intro card (static, no hover) ── */
 .lc {
   position: relative;
-  /* a set height, so the about-me text sits right on top of the stickers;
-     the card's spare room is split above "about me" and below the collage */
-  flex: none;
-  height: clamp(190px, 27vh, 280px);
-  margin: 12px 0 0;
+  /* takes the card's spare room (up to a point) so the stickers are as big as they can be,
+     sitting right under "i love..." */
+  flex: 1 1 auto;
+  min-height: 190px;
+  max-height: 290px;
+  margin: 8px 0 0;
   container-type: size;   /* pieces size themselves from this box */
 }
 .lc-piece {
@@ -1968,5 +1969,5 @@ body {
 
 /* "i love..." + the collage float in the space below the resume button */
 .card-top .left-resume-btn { margin-top: 16px; }
-.card-top .lc-label { margin-top: auto; padding-top: 22px; }
+.card-top .lc-label { margin-top: 22px; }
 .card-top .tw-block { margin-top: 14px; }
