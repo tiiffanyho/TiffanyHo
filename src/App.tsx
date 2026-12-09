@@ -37,7 +37,7 @@ export default function App() {
   return (
     <>
       <motion.div
-        className={`site-shell${intro ? ' is-intro' : ''}`}
+        className={`site-shell${intro ? ' is-intro' : ' after-intro'}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}

@@ -45,7 +45,7 @@ export default function RightPanel({ activeTab, direction, onNavigate, dark, onT
   return (
     <main className="right-panel">
 
-      {/* TAB STRIP — notebook tabs along the top */}
+      {/* TAB STRIP — along the top (a column down the left on the opening screen) */}
       <nav className="tab-strip">
         {TABS.map((tab) => (
           <button
