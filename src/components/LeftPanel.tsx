@@ -15,7 +15,6 @@ export default function LeftPanel() {
           <img className="name-img" src={namePainted} alt="Tiffany Ho" />
         </h1>
         <StatusBar />
-        <p className="philosophy-label">about me</p>
         <Typewriter />
         <a className="left-resume-btn" href={resumePdf} target="_blank" rel="noreferrer">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -23,6 +22,8 @@ export default function LeftPanel() {
           </svg>
           View Resume
         </a>
+        {/* a handwritten "i love..." right above the sticker collage */}
+        <p className="philosophy-label lc-label">i love...</p>
         <LeftCollage />
         <ExperienceMarquee />
       </div>

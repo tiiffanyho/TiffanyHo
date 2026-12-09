@@ -6,15 +6,15 @@ import fruit from './images/collage/fruit.png'
 
 /**
  * A little sticker collage of things I love, in the spare space of the intro card.
- * Each sticker is placed by its centre (`x`, `y`, in % of the collage), its height (`h`, in % of
+ * Each sticker is placed by its centre across (`x`, in %), how far down its top sits (`top`, px), its height (`h`, in % of
  * the collage, but never more than `maxW` % of the card's width so nothing spills past the
  * edges) and its tilt. Later stickers sit on top of earlier ones.
  */
 const STICKERS = [
-  { title: 'coffee', src: coffee, alt: 'Sticker of an iced latte with a glass straw', x: 15, y: 44, h: 70, maxW: 58, rotate: -5 },
-  { title: 'fruit', src: fruit, alt: 'Round sticker of a wooden bowl of fresh fruit', x: 86, y: 76, h: 38, maxW: 30, rotate: 6 },
-  { title: 'nature', src: nature, alt: 'Arch-shaped sticker of a big oak tree in a summer meadow', x: 40, y: 38, h: 72, maxW: 60, rotate: 3 },
-  { title: 'fashion', src: fashion, alt: 'Sticker of a hand holding burgundy slingback heels with bows', x: 65, y: 40, h: 64, maxW: 54, rotate: -4 },
+  { title: 'coffee', src: coffee, alt: 'Sticker of an iced latte with a glass straw', x: 13, top: 14, h: 66, maxW: 54, rotate: -5 },
+  { title: 'fruit', src: fruit, alt: 'Round sticker of a wooden bowl of fresh fruit', x: 86, top: 30, h: 46, maxW: 34, rotate: 5 },
+  { title: 'nature', src: nature, alt: 'Arch-shaped sticker of a big oak tree in a summer meadow', x: 37, top: 0, h: 70, maxW: 56, rotate: 3 },
+  { title: 'fashion', src: fashion, alt: 'Sticker of a hand holding burgundy slingback heels with bows', x: 62, top: 8, h: 62, maxW: 50, rotate: -4 },
 ]
 
 export default function LeftCollage() {
@@ -26,7 +26,7 @@ export default function LeftCollage() {
           <motion.figure
             key={s.title}
             className="lc-piece"
-            style={{ left: `${s.x}%`, top: `calc(${s.y}% - ${height} / 2)`, height, zIndex: i + 1, rotate: s.rotate }}
+            style={{ left: `${s.x}%`, top: s.top, height, zIndex: i + 1, rotate: s.rotate }}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 + i * 0.08, duration: 0.4 }}
