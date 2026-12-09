@@ -34,6 +34,12 @@ export const community: CommunityItem[] = [
     logo: rougeCampsLogo,
   },
   {
+    role: 'Volunteer',
+    org: 'Alliance Taekwondo',
+    location: 'Richmond Hill, ON',
+    date: 'Jul 2024',
+  },
+  {
     role: 'Dance Teacher Assistant & Summer camp Counsellor',
     org: 'A.B Dance',
     location: 'Markham, ON',
