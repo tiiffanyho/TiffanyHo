@@ -26,23 +26,39 @@ export default function About({ onNavigate, onOpenProject }: Props) {
         <div className="ab-story">
         <p className="ab-kicker">hi, i&rsquo;m tiffany</p>
         <p className="ab-p">
-          I study Systems Design Engineering at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
+          I study Systems Design Engineering at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building financial applications at
           Rich Media in Toronto.
         </p>
         <DrawnLine className="ab-line" />
         </div>
         </div>
 
-        <p className="ab-p">
-          I&rsquo;ve always liked <span className="ab-hl ab-hl--green">making things</span>. Ever since I was young
-          I&rsquo;ve loved the arts, from dancing and painting to designing; it&rsquo;s my happy place. These days I build, and I love solving problems
-          into a product that looks good and works.
-        </p>
+        {/* the story, with a little hand-written path from the arts to building in the margin */}
+        <div className="ab-more">
+          <p className="ab-p ab-p--story">
+            I&rsquo;ve always liked <span className="ab-mark">making things</span>. Ever since I was young
+            I&rsquo;ve loved the arts, from <em className="ab-art">dancing</em> and <em className="ab-art">painting</em> to{' '}
+            <em className="ab-art">designing</em>; it&rsquo;s my happy place. These days I build, and I love solving problems
+            into a product that looks good and works.
+          </p>
+          <ol className="ab-path" aria-label="From the arts to building">
+            <li>dancing</li>
+            <li>painting</li>
+            <li>designing</li>
+            <li className="ab-path-now">building</li>
+          </ol>
+        </div>
 
-        <p className="ab-p">
+        <p className="ab-p ab-p--lately">
           Lately I&rsquo;ve been building at the spot where{' '}
-          <span className="ab-hl ab-hl--accent">tech meets sustainability and health</span>.
+          <span className="ab-underline">
+            tech meets sustainability and health
+            <svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength={1} d="M2 8 C 60 3, 120 10, 180 6 S 260 3, 298 7" />
+            </svg>
+          </span>.
         </p>
+        <p className="ab-note" aria-hidden="true">a few of them <span>&#8600;</span></p>
 
         <div className="ab-projects">
           {WELLNESS.map(w => {
