@@ -33,20 +33,14 @@ export default function About({ onNavigate, onOpenProject }: Props) {
         </div>
         </div>
 
-        {/* the story, with a little hand-written path from the arts to building in the margin */}
+        {/* the story */}
         <div className="ab-more">
           <p className="ab-p ab-p--story">
             I&rsquo;ve always liked <span className="ab-mark">making things</span>. Ever since I was young
-            I&rsquo;ve loved the arts, from <em className="ab-art">dancing</em> and <em className="ab-art">painting</em> to{' '}
+            I&rsquo;ve loved expressing my creativity, from <em className="ab-art">dancing</em> and <em className="ab-art">painting</em> to{' '}
             <em className="ab-art">designing</em>; it&rsquo;s my happy place. These days I build, and I love solving problems
             into a product that looks good and works.
           </p>
-          <ol className="ab-path" aria-label="From the arts to building">
-            <li>dancing</li>
-            <li>painting</li>
-            <li>designing</li>
-            <li className="ab-path-now">building</li>
-          </ol>
         </div>
 
         <p className="ab-p ab-p--lately">
