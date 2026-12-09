@@ -1946,3 +1946,32 @@ body {
   .ab .ab-p--lately { margin-top: 40px; }
   .ab-note { margin: 10px 40px 8px 0; }
 }
+
+/* ── Experience: a line drawn from the tab to the resume button, looping around it, then fading away ── */
+.section-head-row--scribble { position: relative; }
+.resume-scribble { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; color: var(--color-blue); }
+.resume-scribble path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* the tail draws in, then fades away once the circles are done */
+.rs-tail { stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: scribble-draw 1.3s .1s cubic-bezier(.45, .05, .55, 1) forwards, scribble-fade .9s 3.4s ease forwards; }
+/* the circles carry on from the tail and stay, like a pen mark around the button */
+.rs-loops { stroke-dasharray: 1; stroke-dashoffset: 1; animation: scribble-draw 1.4s 1.4s cubic-bezier(.3, .1, .4, 1) forwards; }
+/* a little heart pops on at the end */
+.resume-scribble .rs-heart { fill: #e07a8a; stroke: none; transform-box: fill-box; transform-origin: center; transform: scale(0);
+  animation: rs-pop .45s 2.85s cubic-bezier(.34, 1.8, .5, 1) forwards; }
+@keyframes scribble-draw { to { stroke-dashoffset: 0; } }
+@keyframes scribble-fade { to { opacity: 0; } }
+@keyframes rs-pop { to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .rs-tail { display: none; }
+  .rs-loops { animation: none; stroke-dashoffset: 0; }
+  .resume-scribble .rs-heart { animation: none; transform: none; }
+}
+
+/* the button and the chapters sit on top of the line wherever they overlap */
+.section-head-row--scribble .resume-btn { position: relative; z-index: 1; }
+.section-head-row--scribble + .storyboard { position: relative; z-index: 1; }
+.resume-btn--green { background: #3d7a49; color: #faf6ef; }
+.resume-btn--green:hover { background: #33683e; }
+[data-theme="dark"] .resume-btn--green { background: var(--color-green); color: #14110f; }
+[data-theme="dark"] .resume-btn--green:hover { background: #86dc94; }

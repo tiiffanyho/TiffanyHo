@@ -193,7 +193,7 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
 
   function act(a: Action) {
     if (a === 'theme') return onToggleTheme()
-    if (a === 'me' || a === 'travel' || a === 'shelf') return setPopup(a)
+    if (a === 'travel' || a === 'shelf') return setPopup(a)
     setPopup(null)
     onAction(a)
   }

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import LeftPanel from './components/LeftPanel'
 import RightPanel from './components/RightPanel'
 
-const TAB_ORDER = ['about', 'home', 'experience', 'projects', 'passions']
+const TAB_ORDER = ['about', 'projects', 'experience', 'home', 'passions']
 
 export default function App() {
   // start from the theme index.html already applied (saved choice), so there's no flash or mismatch

@@ -1,13 +1,16 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { experiences } from '../../data/experience'
 import { community } from '../../data/community'
+import ResumeScribble from '../ResumeScribble'
 import resumePdf from '../images/resume/TiffanyHoResume.pdf?url'
 
 const CONNECTORS = ['then...', 'and then...', 'earlier still...']
 
 export default function Experience() {
   const [expanded, setExpanded] = useState<number | null>(null)   // every chapter starts closed
+  const headRef = useRef<HTMLDivElement>(null)
+  const resumeRef = useRef<HTMLAnchorElement>(null)
 
   function toggle(i: number) {
     setExpanded(prev => prev === i ? null : i)
@@ -15,9 +18,10 @@ export default function Experience() {
 
   return (
     <>
-      <div className="section-head-row">
+      <div className="section-head-row section-head-row--scribble" ref={headRef}>
         <h2 className="section-head">Experience</h2>
-        <a className="resume-btn" href={resumePdf} download="Tiffany Ho - Resume.pdf">
+        <ResumeScribble rowRef={headRef} targetRef={resumeRef} />
+        <a ref={resumeRef} className="resume-btn resume-btn--green" href={resumePdf} download="Tiffany Ho - Resume.pdf">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <path d="M7 10l5 5 5-5" />

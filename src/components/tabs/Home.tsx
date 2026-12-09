@@ -97,7 +97,8 @@ export default function Home({ onNavigate, dark, onToggleTheme }: HomeProps) {
 
   function handle(action: DeskAction) {
     if (action === 'life') return setView('life')
-    onNavigate(action)
+    // the chair ("me →") goes to the About Me tab
+    onNavigate(action === 'me' ? 'about' : action)
   }
 
   return (
