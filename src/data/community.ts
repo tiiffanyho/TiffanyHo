@@ -15,10 +15,10 @@ export interface CommunityItem {
 
 export const community: CommunityItem[] = [
   {
-    role: 'Volunteer',
+    role: 'Sponsorship Director',
     org: 'UW Chinese Student Association (UWCSA)',
     location: 'Waterloo, ON',
-    date: 'Present',
+    date: 'Jan 2026 - Present',
     logo: uwcsaLogo,
   },
   {
