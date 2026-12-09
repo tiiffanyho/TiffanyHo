@@ -7,7 +7,7 @@ import resumePdf from '../images/resume/TiffanyHoResume.pdf?url'
 const CONNECTORS = ['then...', 'and then...', 'earlier still...']
 
 export default function Experience() {
-  const [expanded, setExpanded] = useState<number | null>(0)
+  const [expanded, setExpanded] = useState<number | null>(null)   // every chapter starts closed
 
   function toggle(i: number) {
     setExpanded(prev => prev === i ? null : i)
