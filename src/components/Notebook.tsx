@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import coverImg from './images/journal/cover.png'
 import { addEntry, isShared, listEntries, MAX_MESSAGE, MAX_NAME, type Entry } from '../lib/guestbook'
@@ -45,6 +45,19 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
     return () => window.clearTimeout(t)
   }, [])
 
+  // while the cover swings, both it and the pages under it show; once it's fully open it's taken
+  // away. A timer (not the animation's own "finished" event, which can go missing) decides this,
+  // and clicks are never blocked by it: a click mid-swing just turns the cover round
+  const COVER_MS = 900
+  const [coverBusy, setCoverBusy] = useState(false)
+  const firstCover = useRef(true)
+  useEffect(() => {
+    if (firstCover.current) { firstCover.current = false; return }
+    setCoverBusy(true)
+    const t = window.setTimeout(() => { setCoverBusy(false); if (coverOpen) setCoverGone(true) }, COVER_MS)
+    return () => window.clearTimeout(t)
+  }, [coverOpen])
+
   // ── pages ──
   const entryPages = useMemo(() => {
     const out: Entry[][] = []
@@ -66,21 +79,19 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
   const step = isPhone ? 1 : 2
   const [at, setAt] = useState(0)             // index of the first visible page
   const [turn, setTurn] = useState<0 | 1 | -1>(0)
-  const [coverBusy, setCoverBusy] = useState(false)
   // on a spread the cover is its own state; on a phone it's simply page -1
   const onCover = isPhone ? at === -1 : !coverOpen
   const canPrev = isPhone ? at > -1 : at > 0 || coverOpen
   const canNext = onCover || at + step < pages.length
 
-  function openCover() { setCoverBusy(true); setCoverOpen(true) }
+  function openCover() { setCoverOpen(true) }
   function closeCover() {
-    setCoverBusy(true)
     setCoverGone(false)                                  // show the cover again, still lying open on the left
     requestAnimationFrame(() => setCoverOpen(false))     // then swing it shut
   }
 
   function go(dir: 1 | -1) {
-    if (turn || coverBusy || (dir === 1 && !canNext) || (dir === -1 && !canPrev)) return
+    if (turn || (dir === 1 && !canNext) || (dir === -1 && !canPrev)) return
     if (isPhone) { setAt(a => a + dir); return }
     if (dir === 1 && !coverOpen) return openCover()
     if (dir === -1 && at === 0) return closeCover()
@@ -180,8 +191,7 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
           className="nb-sheet nb-sheet--cover"
           initial={false}
           animate={{ rotateY: coverOpen ? -180 : 0 }}
-          transition={{ duration: 0.9, ease: [0.45, 0.05, 0.25, 1] }}
-          onAnimationComplete={() => { setCoverBusy(false); if (coverOpen) setCoverGone(true) }}
+          transition={{ duration: COVER_MS / 1000, ease: [0.45, 0.05, 0.25, 1] }}
           style={{ display: coverGone ? 'none' : undefined, pointerEvents: coverOpen ? 'none' : 'auto' }}
         >
           <div className="nb-face nb-face--front"><CoverFace onOpen={() => go(1)} /></div>

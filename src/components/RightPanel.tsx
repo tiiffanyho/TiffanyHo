@@ -6,7 +6,7 @@ import Projects from './tabs/Projects'
 import Passions from './tabs/Passions'
 
 const TABS = [
-  { id: 'home',       label: 'Home' },
+  { id: 'home',       label: 'My Desk' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects',   label: 'Projects' },
   { id: 'passions',   label: 'Passions' },
@@ -44,7 +44,7 @@ export default function RightPanel({ activeTab, direction, onNavigate, onOpenTer
   return (
     <main className="right-panel">
 
-      {/* TAB STRIP — left-side notebook tabs */}
+      {/* TAB STRIP — notebook tabs along the top */}
       <nav className="tab-strip">
         {TABS.map((tab) => (
           <button
