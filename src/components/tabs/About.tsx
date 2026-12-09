@@ -58,7 +58,10 @@ export default function About({ onNavigate, onOpenProject }: Props) {
             </svg>
           </span>.
         </p>
-        <p className="ab-note" aria-hidden="true">a few of them <span>&#8600;</span></p>
+        <p className="ab-note" aria-hidden="true">
+          a few of them
+          <svg viewBox="0 0 44 40"><path d="M4 6 C 22 2, 34 10, 30 30" /><path d="M22 24 L 30 32 L 37 23" /></svg>
+        </p>
 
         <div className="ab-projects">
           {WELLNESS.map(w => {

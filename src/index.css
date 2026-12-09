@@ -1931,8 +1931,8 @@ body {
 @keyframes ab-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .ab-underline path { animation: none; stroke-dashoffset: 0; } }
 /* a small hand-written arrow pointing down to the project cards */
-.ab-note { font-family: var(--font-hand); font-size: 24px; color: var(--color-text-muted); margin: 6px 0 10px; text-align: right; transform: rotate(-3deg); }
-.ab-note span { display: inline-block; color: var(--color-blue); transform: translateY(4px); }
+.ab-note { display: flex; align-items: flex-start; gap: 4px; font-family: var(--font-hand); font-size: 24px; color: var(--color-text-muted); margin: 22px 0 14px 120px; transform: rotate(-3deg); }
+.ab-note svg { width: 40px; height: 36px; margin-top: 10px; fill: none; stroke: var(--color-blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 
 @media (max-width: 760px) {
   .ab-more { grid-template-columns: 1fr; gap: 20px; }
@@ -1944,5 +1944,5 @@ body {
   .ab-path .ab-path-now { font-size: 24px; margin-top: 0; }
   .ab-underline { white-space: normal; }
   .ab .ab-p--lately { margin-top: 40px; }
-  .ab-note { margin: 8px 0 6px; }
+  .ab-note { margin: 18px 0 12px 40px; }
 }
