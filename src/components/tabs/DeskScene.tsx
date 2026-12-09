@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import deskLight from '../images/home/desk-light.jpg'
-import deskDuskMobile from '../images/home/desk-dusk-mobile.jpg'
-import deskNight from '../images/home/desk-night.jpg'
-import deskNightMobile from '../images/home/desk-night-mobile.jpg'
-import mePhoto from '../images/home/me.jpg'
+import deskLight from '../images/home/desk-light.avif'
+import deskDuskMobile from '../images/home/desk-dusk-mobile.avif'
+import deskNight from '../images/home/desk-night.avif'
+import deskNightMobile from '../images/home/desk-night-mobile.avif'
+import mePhoto from '../images/home/me.avif'
 
 /** The polaroid in the "hi, it's me!" card. To swap it, import a different image above and point this at it. */
 const ME_PHOTO = mePhoto

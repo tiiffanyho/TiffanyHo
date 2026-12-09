@@ -1,7 +1,7 @@
 import { experiences } from '../../data/experience'
 import { projects } from '../../data/projects'
 import DrawnLine from '../DrawnLine'
-import mePhoto from '../images/life/portrait.jpg'
+import mePhoto from '../images/life/portrait.avif'
 
 /** The projects at the spot where tech meets wellness, in my own words. */
 const WELLNESS = [

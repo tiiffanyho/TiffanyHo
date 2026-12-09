@@ -4,7 +4,7 @@
  * Without one, a painted-looking cover is drawn in `color`.
  * `progress` is how far through you are, 0–100 (leave it out to hide the bar).
  */
-import outliersCover from '../components/images/reading/outliers.jpg'
+import outliersCover from '../components/images/reading/outliers.avif'
 
 export interface Book {
   title: string
