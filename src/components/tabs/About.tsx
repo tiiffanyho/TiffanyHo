@@ -19,7 +19,7 @@ export default function About({ onNavigate, onOpenProject }: Props) {
   return (
     <div className="ab">
       <section aria-label="About me">
-        {/* a photo of me on the left, my story on the right */}
+        {/* a photo of me on the left, the first paragraph beside it */}
         <div className="ab-intro">
         <figure className="ab-photo"><img src={mePhoto} alt="Photo of Tiffany Ho" /></figure>
         <div className="ab-story">
@@ -27,6 +27,8 @@ export default function About({ onNavigate, onOpenProject }: Props) {
           My name&rsquo;s Tiffany. I study Systems Design Engineering at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
           Rich Media in Toronto.
         </p>
+        </div>
+        </div>
 
         <p className="ab-p">
           I&rsquo;ve always liked <span className="ab-hl ab-hl--green">making things</span>. I&rsquo;ll test a recipe
@@ -40,8 +42,6 @@ export default function About({ onNavigate, onOpenProject }: Props) {
           gymnastics, and now it&rsquo;s hiking and snowboarding. Lately I&rsquo;ve been building at the spot where{' '}
           <span className="ab-hl ab-hl--accent">tech meets wellness</span>.
         </p>
-        </div>
-        </div>
 
         <div className="ab-projects">
           {WELLNESS.map(w => {
