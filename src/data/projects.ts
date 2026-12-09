@@ -1,4 +1,6 @@
 import brimCover from '../components/images/projectImages/brim/brim-cover.avif'
+import brimPreview from '../components/images/projectImages/brim/brim-preview.mp4'
+import receiptJarsPreview from '../components/images/projectImages/receiptJars/receipt-preview.mp4'
 import brimApp1 from '../components/images/projectImages/brim/brimApp1.avif'
 import brimApp2 from '../components/images/projectImages/brim/brimApp2.avif'
 import brimApp3 from '../components/images/projectImages/brim/brimApp3.avif'
@@ -58,6 +60,7 @@ export interface Project {
   imageAlts?: string[]   // descriptions for screen readers, same order as images
   designImageAlts?: string[]   // same, for designImages
   video?: string
+  preview?: string   // short silent clip that plays on the card when hovered
   inspiration?: string | string[]
   whatItDoes?: string | string[]
   howBuilt?: string | string[]
@@ -97,6 +100,7 @@ export const projects: Project[] = [
     ],
     designImages: [brimVision, brimScreens, brimLiveCamera],
     video: 'https://www.youtube.com/watch?v=29WxZttRXc0',
+    preview: brimPreview,
     whatItDoes: [
       'Detects obstacles and people in real time from a wearable camera and guides blind users through alerts on their iPhone.',
       'Prioritizes safety-critical alerts so the most urgent hazards always reach the user first.',
@@ -201,6 +205,7 @@ export const projects: Project[] = [
       'Upload receipt and add photos screens, with smart tracking, budget tracking and collage features listed',
     ],
     video: 'https://www.youtube.com/watch?v=st5KmNxq5_c&t=1s',
+    preview: receiptJarsPreview,
     inspiration:
       'I wanted a way to make budgeting feel personal and fun instead of stressful. Receipts hold little snapshots of daily life — that coffee before a big day, a grocery run with a friend — and I wanted to capture that.',
     whatItDoes:

@@ -116,6 +116,8 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
   const [hovered, setHovered] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
   const thumbnail = project.images?.[0]
+  // the card's hover clip: a short silent preview if there is one, else a self-hosted video
+  const clip = project.preview ?? (project.video && !getYouTubeId(project.video) ? project.video : undefined)
 
   function handleMouseEnter() {
     setHovered(true)
@@ -141,10 +143,20 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           <img
             src={thumbnail}
             alt={project.imageAlts?.[0] ?? `${project.name} preview`}
-            className={`pc-img ${hovered && project.video ? 'pc-img--hidden' : ''}`}
+            className={`pc-img ${hovered && (clip || project.video) ? 'pc-img--hidden' : ''}`}
           />
         )}
-        {project.video && getYouTubeId(project.video) ? (
+        {clip ? (
+          <video
+            ref={videoRef}
+            src={clip}
+            className={`pc-video pc-video--clip ${hovered ? 'pc-video--visible' : ''}`}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+        ) : project.video && getYouTubeId(project.video) ? (
           hovered && (
             <iframe
               className="pc-video pc-video--visible"
@@ -153,15 +165,6 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
               allowFullScreen={false}
             />
           )
-        ) : project.video ? (
-          <video
-            ref={videoRef}
-            src={project.video}
-            className={`pc-video ${hovered ? 'pc-video--visible' : ''}`}
-            muted
-            loop
-            playsInline
-          />
         ) : null}
         {!thumbnail && !project.video && (
           <div className="pc-placeholder">{project.name[0]}</div>
