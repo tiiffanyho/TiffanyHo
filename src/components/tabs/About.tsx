@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { experiences } from '../../data/experience'
 import { projects } from '../../data/projects'
 
@@ -8,15 +7,6 @@ const WELLNESS = [
   { name: 'Coach Studio', line: 'a training app' },
   { name: 'Brim', line: 'a wearable that helps blind users understand what’s around them' },
 ]
-
-/** A phrase with a dashed underline that shows a little note on hover (or keyboard focus). */
-function Note({ tip, children }: { tip: string; children: ReactNode }) {
-  return (
-    <span className="ab-note" tabIndex={0} data-tip={tip}>
-      {children}
-    </span>
-  )
-}
 
 interface Props {
   onNavigate: (id: string) => void
@@ -29,11 +19,7 @@ export default function About({ onNavigate, onOpenProject }: Props) {
     <div className="ab">
       <section aria-label="About me">
         <p className="ab-p">
-          My name&rsquo;s Tiffany. I study{' '}
-          <Note tip="part engineering, part design: figuring out how people, tools and systems fit together">
-            Systems Design Engineering
-          </Note>{' '}
-          at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
+          My name&rsquo;s Tiffany. I study Systems Design Engineering at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
           Rich Media in Toronto.
         </p>
 
