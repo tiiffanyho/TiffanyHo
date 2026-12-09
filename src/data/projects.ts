@@ -42,6 +42,7 @@ import mfsnFarmView from '../components/images/projectImages/mfsn/farm-view.jpg'
 import mfsnAdmin from '../components/images/projectImages/mfsn/farm-admin.jpg'
 import mfsnApproval from '../components/images/projectImages/mfsn/farm-approval.jpg'
 import mfsnAnnouncements from '../components/images/projectImages/mfsn/announcements.jpg'
+import mfsnLanding from '../components/images/projectImages/mfsn/landing.jpg'
 import recruitApplications from '../components/images/projectImages/recruitmentPlatform/applications.jpg'
 import recruitInvites from '../components/images/projectImages/recruitmentPlatform/interview-invites.jpg'
 import recruitSendInvites from '../components/images/projectImages/recruitmentPlatform/send-invites.jpg'
@@ -114,11 +115,13 @@ export const projects: Project[] = [
   },
   {
     name: 'Mississippi Farm to School Network',
+    link: 'https://mississippi-farm-to-school-network.vercel.app/farms',
     github: 'https://github.com/uwblueprint/mississippi-farm-to-school-network',
     description: 'A full-stack, mobile-friendly platform built with UW Blueprint for the Mississippi Farm to School Network, a statewide non-profit connecting schools with local farmers.',
     tags: ['SvelteKit', 'TypeScript', 'GraphQL', 'Express', 'Firebase', 'Firestore'],
-    images: [mfsnMap, mfsnFarmView, mfsnApproval, mfsnAdmin, mfsnAnnouncements],
+    images: [mfsnLanding, mfsnMap, mfsnFarmView, mfsnApproval, mfsnAdmin, mfsnAnnouncements],
     imageAlts: [
+      'Landing page with the network logo over a green farm field, and Farms and Farmer Login buttons',
       'Farm map: a searchable list of farms beside a map with colour-coded pins',
       'Farm detail panel with photo, address, contact info and products, next to the map',
       'Admin review of a new farm application with Approve and Request Changes buttons',
