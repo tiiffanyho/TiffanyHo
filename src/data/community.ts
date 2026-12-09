@@ -2,6 +2,7 @@ import shsmLogo from '../components/images/logos/shsmIcon.png'
 import createLogo from '../components/images/logos/createIcon.png'
 import rougeCampsLogo from '../components/images/logos/rougeCampsIcon.png'
 import abDanceLogo from '../components/images/logos/abDanceIcon.png'
+import allianceTkdLogo from '../components/images/logos/allianceTkdIcon.png'
 
 export interface CommunityItem {
   role: string
@@ -38,6 +39,7 @@ export const community: CommunityItem[] = [
     org: 'Alliance Taekwondo',
     location: 'Richmond Hill, ON',
     date: 'Jul 2024',
+    logo: allianceTkdLogo,
   },
   {
     role: 'Dance Teacher Assistant & Summer camp Counsellor',
