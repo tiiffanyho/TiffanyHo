@@ -10,6 +10,7 @@ import mePhoto from '../images/home/me.jpg'
 /** The polaroid in the "hi, it's me!" card. To swap it, import a different image above and point this at it. */
 const ME_PHOTO = mePhoto
 import { trips, wishlist, type TripPhoto } from '../../data/travel'
+import { currentlyReading as book } from '../../data/reading'
 
 type Point = [number, number]
 
@@ -22,12 +23,12 @@ interface Scene {
   /** x range that must always stay visible (only the window edges may crop) */
   keepX1: number
   keepX2: number
-  /** outline(s) of each clickable object, keyed by hotspot id */
-  shapes: Record<string, Point[][]>
+  /** outline(s) of each clickable object, keyed by hotspot id (an object a painting doesn't show is left out) */
+  shapes: Record<string, Point[][] | undefined>
 }
 
 export type DeskAction = 'projects' | 'experience' | 'passions' | 'travel' | 'life' | 'me'
-type Action = DeskAction | 'theme'
+type Action = DeskAction | 'theme' | 'shelf'
 
 interface Hotspot {
   id: string
@@ -46,6 +47,7 @@ const HOTSPOTS: Hotspot[] = [
   { id: 'globe', object: 'globe', label: 'traveling', action: 'travel' },
   { id: 'photos', object: 'photos', label: 'my life', action: 'life' },
   { id: 'lamp', object: 'lamp', label: 'lights', action: 'theme' },
+  { id: 'shelf', object: 'bookshelf', label: 'my bookshelf', action: 'shelf' },
 ]
 
 // Light-mode desk: wide painting for desktop, tall painting for phones.
@@ -84,6 +86,8 @@ const NIGHT_WIDE: Scene = {
       rect(288, 330, 338, 368), rect(500, 115, 540, 186), rect(512, 195, 572, 275), rect(463, 233, 505, 318), rect(515, 288, 560, 327),
     ],
     lamp: [[[645, 330], [668, 330], [692, 372], [662, 377], [661, 462], [676, 466], [674, 474], [638, 474], [637, 464], [652, 460], [652, 377], [621, 373]]],
+    // the tall phone paintings have no bookshelf; there it's in the (i) list instead
+    shelf: [[[152, 522], [165, 505], [240, 502], [252, 455], [300, 442], [330, 428], [372, 428], [400, 442], [440, 442], [452, 470], [456, 600], [456, 768], [200, 768], [196, 622], [150, 572], [146, 548]]],
   },
 }
 const NIGHT_TALL: Scene = {
@@ -167,11 +171,12 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
     leaveTimer.current = window.setTimeout(() => setHovered(cur => (cur === id ? null : cur)), 160)
   }
   const [infoOpen, setInfoOpen] = useState(false)
-  const [popup, setPopup] = useState<'me' | 'travel' | null>(null)
+  const [popup, setPopup] = useState<'me' | 'travel' | 'shelf' | null>(null)
   const [tripIdx, setTripIdx] = useState(0)
   const [zoomed, setZoomed] = useState<TripPhoto | null>(null)
   const meOpen = popup === 'me'
   const travelOpen = popup === 'travel'
+  const shelfOpen = popup === 'shelf'
   const setMeOpen = (open: boolean) => setPopup(open ? 'me' : null)
 
   // Escape closes whichever card is open (an open zoomed photo first)
@@ -188,7 +193,7 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
 
   function act(a: Action) {
     if (a === 'theme') return onToggleTheme()
-    if (a === 'me' || a === 'travel') return setPopup(a)
+    if (a === 'me' || a === 'travel' || a === 'shelf') return setPopup(a)
     setPopup(null)
     onAction(a)
   }
@@ -207,7 +212,7 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
   // the other painting only downloads once it's likely needed (lamp hovered/focused, or already dark)
   const [warm, setWarm] = useState(dark)
   if (dark && !warm) setWarm(true)
-  const shapesFor = (h: Hotspot) => sc.shapes[h.id]
+  const shapesFor = (h: Hotspot) => sc.shapes[h.id] ?? []
   const labelFor = (h: Hotspot) => (h.action === 'theme' ? (dark ? 'day mode' : 'night mode') : h.label)
 
   // Fill the box as much as possible while keeping the whole desk area in view;
@@ -251,6 +256,7 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
         {HOTSPOTS.map(h => {
           const active = hovered === h.id
           const shapes = shapesFor(h)
+          if (!shapes.length) return null
           const all = bbox(shapes.flat())
           const tagX = all.x + all.w / 2
           return (
@@ -331,6 +337,47 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
                   <button type="button" className="desk-me-btn desk-me-btn--primary" onClick={() => act('life')}>See photos →</button>
                   <button type="button" className="desk-me-btn desk-me-btn--secondary" onClick={() => act('passions')}>What I love →</button>
                 </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>, document.body)}
+
+      {/* the bookshelf opens what I'm reading right now */}
+      {createPortal(<AnimatePresence>
+        {shelfOpen && (
+          <motion.div
+            className="desk-me-scrim"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPopup(null)}
+          >
+            <motion.div
+              className="desk-me desk-shelf"
+              role="dialog"
+              aria-modal="true"
+              aria-label="My bookshelf"
+              initial={{ opacity: 0, y: 20, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+              onClick={e => e.stopPropagation()}
+            >
+              <button type="button" className="desk-me-close" aria-label="Close" onClick={() => setPopup(null)}>×</button>
+              <div className="rd-book desk-shelf-book">
+                {book.cover
+                  ? <img src={book.cover} alt={`Cover of ${book.title} by ${book.author}`} />
+                  : <span className="rd-cover" style={{ background: book.color }}><span className="rd-cover-title">{book.title}</span></span>}
+              </div>
+              <div className="desk-me-body">
+                <h2 className="desk-me-hi">my bookshelf</h2>
+                <p className="rd-kicker">currently reading</p>
+                <p className="desk-shelf-title">{book.title}</p>
+                <p className="desk-shelf-author">{book.author}</p>
+                {book.link && (
+                  <a className="desk-me-btn desk-me-btn--secondary desk-shelf-link" href={book.link} target="_blank" rel="noreferrer">More about it →</a>
+                )}
               </div>
             </motion.div>
           </motion.div>

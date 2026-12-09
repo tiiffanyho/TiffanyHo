@@ -1,7 +1,6 @@
 import StatusBar from './StatusBar'
 import Typewriter from './Typewriter'
 import ExperienceMarquee from './ExperienceMarquee'
-import CurrentlyReading from './CurrentlyReading'
 import namePainted from './images/home/name-painted.png'
 import resumePdf from './images/resume/TiffanyHoResume.pdf?url'
 
@@ -39,7 +38,6 @@ export default function LeftPanel() {
         </div>
       </div>
 
-      <CurrentlyReading />
 
     </div>
   )

@@ -1,5 +1,5 @@
 /**
- * The book shown in the "currently reading" card in the left column.
+ * The book on my bookshelf (the bookshelf on the desk opens it).
  * `cover` is optional: import an image (e.g. from components/images/reading/) and set it here.
  * Without one, a painted-looking cover is drawn in `color`.
  * `progress` is how far through you are, 0–100 (leave it out to hide the bar).
