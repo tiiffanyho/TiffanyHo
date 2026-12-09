@@ -33,7 +33,7 @@ export default function About({ onNavigate, onOpenProject }: Props) {
           <Note tip="part engineering, part design: figuring out how people, tools and systems fit together">
             Systems Design Engineering
           </Note>{' '}
-          at <strong className="ab-uw">Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
+          at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
           Rich Media in Toronto.
         </p>
 
