@@ -1893,7 +1893,7 @@ body {
 
 /* a hand-drawn line that draws itself in between the story and the projects */
 .drawn-line { display: block; width: 100%; height: auto; overflow: visible; color: var(--color-blue); }
-.ab-line { max-width: 460px; margin: -12px 0 0; }
+.ab-line { max-width: 567px; margin: -12px 0 0; }
 @media (prefers-reduced-motion: reduce) { .drawn-line path { stroke-dasharray: none !important; opacity: 1 !important; } }
 /* the drawn line is a button: clicking it replays the drawing */
 .drawn-line-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; }

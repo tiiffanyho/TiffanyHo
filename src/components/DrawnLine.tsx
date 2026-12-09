@@ -15,7 +15,7 @@ const PATH =
   // …down the screw base in three rungs to the tip…
   'C430,104 424,124 418,136 L462,136 L462,148 L418,148 L418,160 L462,160 L452,172 L428,172 ' +
   // …and away to the right in a lazy wave.
-  'C436,184 470,190 506,180 C548,168 572,176 600,170'
+  'C436,184 470,190 506,180 C548,168 572,176 600,170 C636,164 668,160 700,168 C716,172 728,172 740,170'
 
 export default function DrawnLine({ className = '' }: { className?: string }) {
   const ref = useRef<SVGSVGElement>(null)
@@ -43,7 +43,7 @@ export default function DrawnLine({ className = '' }: { className?: string }) {
       aria-label="Draw the lightbulb again"
       title="Draw it again"
     >
-    <svg ref={ref} className="drawn-line" viewBox="0 0 600 200" aria-hidden="true">
+    <svg ref={ref} className="drawn-line" viewBox="0 0 740 200" aria-hidden="true">
       <motion.path
         key={run}
         d={PATH}
