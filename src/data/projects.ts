@@ -222,7 +222,7 @@ export const projects: Project[] = [
     tags: ['HTML/CSS', 'JS', 'Figma', 'MediaPipe', 'Python'],
     images: [rehablyCover, rehably1, rehably2, rehably3, rehably4, rehably5, rehably6, rehably7],
     imageAlts: [
-      'Rehably cover: the app name and tagline beside a pose-tracked figure doing a sit-to-stand, with a 3 of 10 reps counter',
+      'Rehably screens laid out at an angle: the home page, condition pages and an exercise session',
       'Rehably home page, "Recovery, guided every step of the way", with how it works',
       'Arthritis page with recommended exercises',
       'Exercise session with the webcam view and a 3 of 10 reps counter',
