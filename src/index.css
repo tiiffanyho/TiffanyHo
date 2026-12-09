@@ -1922,3 +1922,42 @@ body {
 
 /* with nothing below the contact card, the intro card takes the spare height and the logos sit at its foot */
 .card-top .exp-marquee { margin-top: auto; padding-top: 26px; }
+
+/* ── collage of things I love, filling the spare space in the intro card ── */
+.lc {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 170px;
+  max-height: 360px;
+  margin: 22px 0 6px;
+  container-type: size;   /* pieces size themselves from this box */
+}
+.lc-piece {
+  position: absolute;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% 0;
+  cursor: default;
+}
+.lc-piece img {
+  height: calc(100% - 26px);
+  width: auto;
+  max-width: none;
+  display: block;
+  box-shadow: 0 6px 14px rgba(26, 19, 10, 0.22);
+  user-select: none;
+}
+.lc-piece figcaption {
+  margin-top: 4px;
+  font-family: var(--font-hand);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--color-text-mid);
+}
+@media (max-width: 760px) {
+  .lc { flex: none; height: 240px; }
+}
+
