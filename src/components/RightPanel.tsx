@@ -25,11 +25,13 @@ interface Props {
   activeTab: string
   direction: number
   onNavigate: (id: string) => void
+  intro: boolean
+  onBackToIntro: () => void
   dark: boolean
   onToggleTheme: () => void
 }
 
-export default function RightPanel({ activeTab, direction, onNavigate, dark, onToggleTheme }: Props) {
+export default function RightPanel({ activeTab, direction, onNavigate, intro, onBackToIntro, dark, onToggleTheme }: Props) {
   // clicking the tab you're already on resets it (e.g. closes an open project)
   const [resets, setResets] = useState(0)
   // a project to open straight away when About Me links to it
@@ -50,6 +52,14 @@ export default function RightPanel({ activeTab, direction, onNavigate, dark, onT
 
       {/* TAB STRIP — along the top (a column down the left on the opening screen) */}
       <nav className="tab-strip">
+        {/* back to the opening view, for anyone who'd rather not have the side cards */}
+        {!intro && (
+          <button type="button" className="tab tab-menu" onClick={onBackToIntro} title="Back to the full view" aria-label="Back to the full view">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        )}
         {TABS.map((tab) => (
           <button
             key={tab.id}

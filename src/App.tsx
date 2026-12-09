@@ -48,6 +48,14 @@ export default function App() {
           activeTab={activeTab}
           direction={direction}
           onNavigate={navigate}
+          intro={intro}
+          onBackToIntro={() => {
+            // back to the opening view: About Me on its own, full screen
+            setDirection(TAB_ORDER.indexOf('about') > TAB_ORDER.indexOf(activeTab) ? 1 : -1)
+            setActiveTab('about')
+            setIntro(true)
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
           dark={dark}
           onToggleTheme={() => setDark(d => !d)}
         />
