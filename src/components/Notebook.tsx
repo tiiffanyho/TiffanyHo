@@ -156,17 +156,23 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
       role="dialog"
       aria-modal="true"
       aria-label="My journal"
-      initial={{ opacity: 0, y: 30, scale: 0.92, x: '-25%' }}
-      animate={{ opacity: 1, y: 0, scale: 1, x: coverOpen ? '0%' : '-25%' }}
+      initial={{ opacity: 0, y: 30, scale: 0.92 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 30, scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 120, damping: 20 }}
       onClick={e => e.stopPropagation()}
     >
-      <button type="button" className="nb-close" aria-label="Close" onClick={onClose}>×</button>
-
-      <div className="nb-spread">
+      {/* only the book slides (so the closed cover sits centred); the arrows below stay put */}
+      <motion.div
+        className={`nb-spread${!coverOpen && !coverBusy ? ' nb-spread--closed' : ''}`}
+        initial={{ x: '-25%' }}
+        animate={{ x: coverOpen ? '0%' : '-25%' }}
+        transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+      >
+        <button type="button" className="nb-close" aria-label="Close" onClick={onClose}>×</button>
         <div className="nb-page nb-page--left" style={{ visibility: coverGone ? 'visible' : 'hidden' }}>{page(leftIdx)}</div>
-        <div className="nb-page nb-page--right">{page(rightIdx)}</div>
+        {/* hidden while the book is shut, so no paper peeks out around the cover */}
+        <div className="nb-page nb-page--right" style={{ visibility: coverOpen || coverBusy ? 'visible' : 'hidden' }}>{page(rightIdx)}</div>
         <div className="nb-spine" aria-hidden="true" />
 
         {/* the cover: swings open to the left, its inside becomes the left page */}
@@ -197,7 +203,7 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
             <div className="nb-face nb-face--back nb-page">{page(turn === 1 ? at + 2 : at - 1)}</div>
           </motion.div>
         )}
-      </div>
+      </motion.div>
 
       <Nav at={at} total={pages.length} step={2} canPrev={canPrev} canNext={canNext} go={go} onCover={onCover} />
       {!isShared && <p className="nb-note">Entries are saved on this device until the shared guestbook is connected.</p>}

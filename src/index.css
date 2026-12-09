@@ -1751,7 +1751,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   color: var(--nb-ink);
 }
 .nb-close {
-  position: absolute; top: -40px; right: 0;
+  position: absolute; top: -40px; right: 0; z-index: 10;
   width: 32px; height: 32px; border: 0; border-radius: 50%;
   background: rgba(250, 246, 239, 0.9); color: var(--nb-ink);
   font-size: 22px; line-height: 1; cursor: pointer;
@@ -1765,6 +1765,8 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   transform-style: preserve-3d;
   filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.35));
 }
+/* while shut, the spread is just the cover: no page shadow around an empty box */
+.nb-spread--closed { filter: none; }
 .nb-page {
   position: relative;
   overflow: hidden;
