@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 
 /**
  * A single hand-drawn-looking line that waves in, draws a lightbulb, and waves out, that draws
- * itself in from left to right the first time it scrolls into view.
+ * itself in from left to right the first time it scrolls into view; clicking it draws it again.
  */
 const PATH =
   // a loose wave in from the left…
@@ -20,6 +20,7 @@ const PATH =
 export default function DrawnLine({ className = '' }: { className?: string }) {
   const ref = useRef<SVGSVGElement>(null)
   const [shown, setShown] = useState(false)
+  const [run, setRun] = useState(0)   // bumped on each click, which redraws the line from the start
 
   useEffect(() => {
     const el = ref.current
@@ -35,8 +36,16 @@ export default function DrawnLine({ className = '' }: { className?: string }) {
   }, [])
 
   return (
-    <svg ref={ref} className={`drawn-line ${className}`} viewBox="0 0 600 200" aria-hidden="true">
+    <button
+      type="button"
+      className={`drawn-line-btn ${className}`}
+      onClick={() => { setShown(true); setRun(r => r + 1) }}
+      aria-label="Draw the lightbulb again"
+      title="Draw it again"
+    >
+    <svg ref={ref} className="drawn-line" viewBox="0 0 600 200" aria-hidden="true">
       <motion.path
+        key={run}
         d={PATH}
         fill="none"
         stroke="currentColor"
@@ -49,5 +58,6 @@ export default function DrawnLine({ className = '' }: { className?: string }) {
         transition={{ pathLength: { duration: 2.4, ease: [0.45, 0, 0.25, 1] }, opacity: { duration: 0.2 } }}
       />
     </svg>
+    </button>
   )
 }
