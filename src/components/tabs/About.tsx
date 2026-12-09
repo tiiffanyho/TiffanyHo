@@ -20,24 +20,27 @@ export default function About({ onNavigate }: Props) {
     <div className="ab">
       <section aria-label="About me">
         <p className="ab-p">
-          My name&rsquo;s Tiffany, and I&rsquo;m a student at <strong className="ab-uw">Waterloo</strong> studying{' '}
+          My name&rsquo;s Tiffany. I study{' '}
           <Note tip="part engineering, part design: figuring out how people, tools and systems fit together">
             Systems Design Engineering
-          </Note>
-          . Right now I&rsquo;m building client-facing tools at Rich Media in Toronto.
+          </Note>{' '}
+          at <strong className="ab-uw">Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
+          Rich Media in Toronto.
         </p>
 
         <p className="ab-p">
-          I love to <span className="ab-hl ab-hl--green">create</span>. Whether it&rsquo;s testing a recipe until
-          it&rsquo;s just right, painting in{' '}
-          <Note tip="the name at the top of this page is one of my gouache paintings">gouache</Note>, or turning a
-          messy problem into something that looks good and actually works, making things is a big part of who I am.
+          I&rsquo;ve always liked <span className="ab-hl ab-hl--green">making things</span>. I&rsquo;ll test a recipe
+          five times until it&rsquo;s right, paint in{' '}
+          <Note tip="the name at the top of this page is one of my gouache paintings">gouache</Note> when I need to
+          slow down, and get way too into turning a messy problem into something that looks good and actually works.
         </p>
 
         <p className="ab-p">
-          When I&rsquo;m not building, I&rsquo;m usually outside or holding a coffee: hiking, snowboarding, or{' '}
-          <Note tip="currently reading Outliers by Malcolm Gladwell">reading</Note> somewhere cozy. These days
-          I&rsquo;m exploring where technology meets <span className="ab-hl ab-hl--accent">design + wellness</span>.
+          When I&rsquo;m not building, I&rsquo;m usually outside or holding a coffee. I grew up doing dance and
+          gymnastics, and now it&rsquo;s hiking and snowboarding. Lately I&rsquo;ve been building at the spot where{' '}
+          <span className="ab-hl ab-hl--accent">tech meets wellness</span>: a physio exercise-correction tool, a
+          training app for my brother (he&rsquo;s a personal trainer), and a wearable that helps blind users
+          understand what&rsquo;s around them.
         </p>
       </section>
 
