@@ -80,7 +80,7 @@ export const projects: Project[] = [
     tags: ['C++17', 'QNX', 'TensorFlow Lite', 'iOS', 'React Native', 'Expo', 'TypeScript', 'Figma'],
     images: [brimCover, brimApp1, brimApp2, brimApp3, brimApp4, brimApp5, brimApp6, brimApp7, brimApp8],
     imageAlts: [
-      'Brim cover: the bunny logo and tagline beside the app warning "Chair ahead, move left."',
+      'Brim cover: the bunny logo and tagline beside the app screen saying "Clear path ahead."',
       'Brim app welcome screen saying "Hi, I’m Brim."',
       'Setup screen asking you to turn on your hat and connect it',
       'Voice check screen asking "Can you hear me?" with a sample spoken alert',
