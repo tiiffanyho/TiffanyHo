@@ -1970,8 +1970,50 @@ body {
 
 /* the button and the chapters sit on top of the line wherever they overlap */
 .section-head-row--scribble .resume-btn { position: relative; z-index: 1; }
-.section-head-row--scribble + .storyboard { position: relative; z-index: 1; }
+.section-head-row--scribble + .tl { z-index: 1; }
 .resume-btn--green { background: #3d7a49; color: #faf6ef; }
 .resume-btn--green:hover { background: #33683e; }
 [data-theme="dark"] .resume-btn--green { background: var(--color-green); color: #14110f; }
 [data-theme="dark"] .resume-btn--green:hover { background: #86dc94; }
+
+/* ── Experience: a simple timeline (a line with a dot per job) ── */
+.tl { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; display: flex; flex-direction: column; gap: 6px; }
+.tl::before { content: ''; position: absolute; left: 6px; top: 28px; bottom: 28px; width: 1.5px; background: var(--color-border); }
+.tl-item { position: relative; }
+.tl-dot { position: absolute; left: -27px; top: 26px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--color-white); border: 1.5px solid var(--color-blue); box-sizing: border-box; }
+.tl-item--now .tl-dot { background: var(--color-blue); }
+.tl-card { border-radius: var(--radius-md, 12px); cursor: pointer; transition: background .2s; outline-offset: 2px; }
+.tl-card:hover, .tl-item--open .tl-card { background: var(--color-surface); }
+.tl-row { display: grid; grid-template-columns: 44px 1fr auto 20px; align-items: center; gap: 16px; padding: 12px 14px; }
+.tl-logo { width: 44px; height: 44px; border-radius: 10px; background: #fff; border: 1px solid var(--color-border);
+  display: grid; place-items: center; overflow: hidden; font-family: var(--font-head); font-size: 20px; color: var(--color-black); }
+.tl-logo img { width: 100%; height: 100%; object-fit: contain; padding: 5px; box-sizing: border-box; }
+.tl-role { font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--color-black); }
+.tl-company { font-family: var(--font-body); font-size: 14px; color: var(--color-text-mid); margin-top: 2px; }
+.tl-date { font-family: var(--font-mono, monospace); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); white-space: nowrap; }
+.tl-arrow { display: inline-block; color: var(--color-text-muted); text-align: center; }
+.tl-item--open .tl-arrow { color: var(--color-blue); }
+.tl .sb-bullets { border-top: 0; padding: 0 14px 16px 74px; }
+.tl .sb-links { padding-left: 74px; padding-bottom: 16px; }
+@media (max-width: 760px) {
+  .tl { padding-left: 22px; }
+  .tl-dot { left: -21px; }
+  .tl::before { left: 5px; }
+  .tl-row { grid-template-columns: 38px 1fr 18px; gap: 12px; padding: 10px; }
+  .tl-logo { width: 38px; height: 38px; }
+  .tl-date { grid-column: 2; grid-row: 2; margin-top: -6px; }
+  .tl-arrow { grid-column: 3; grid-row: 1; }
+  .tl .sb-bullets, .tl .sb-links { padding-left: 10px; }
+}
+
+/* ── Tab switch: blocks drop in from the top like stacking bricks ── */
+/* uses `translate` (not `transform`) so tilted pieces like the Passions cut-outs keep their rotation */
+.brick-drop { animation: brick-drop .55s cubic-bezier(.3, .7, .4, 1) both; }
+@keyframes brick-drop {
+  0%   { translate: 0 -80px; opacity: 0; }
+  35%  { opacity: 1; }
+  70%  { translate: 0 5px; }
+  86%  { translate: 0 -2px; }
+  100% { translate: 0 0; opacity: 1; }
+}

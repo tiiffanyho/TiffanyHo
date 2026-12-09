@@ -14,10 +14,39 @@ const TABS = [
   { id: 'passions',   label: 'Passions' },
 ]
 
-const pageFlipVariants = {
-  enter:  (dir: number) => ({ rotateY: dir > 0 ? 70 : -70, opacity: 0, scale: 0.94 }),
-  center: { rotateY: 0, opacity: 1, scale: 1 },
-  exit:   (dir: number) => ({ rotateY: dir > 0 ? -70 : 70, opacity: 0, scale: 0.94 }),
+/* the panel itself just fades; its blocks drop in from the top like bricks (see dropBricks) */
+const panelVariants = {
+  enter:  { opacity: 0 },
+  center: { opacity: 1 },
+  exit:   { opacity: 0 },
+}
+
+/** containers whose children each drop in as their own brick */
+const BRICK_ROWS = '.tl, .projects-grid, .community-grid, .ab-projects, .ab-exp, .vs-grid, .ps-board'
+
+/** Drop the tab's blocks in from above, one after another, landing with a little bounce. */
+function dropBricks(panel: HTMLElement | null) {
+  if (!panel || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const bricks: HTMLElement[] = []
+  const rows = Array.from(panel.querySelectorAll<HTMLElement>(BRICK_ROWS))
+  const collect = (el: Element) => {
+    for (const child of Array.from(el.children) as HTMLElement[]) {
+      if (child.matches(BRICK_ROWS)) bricks.push(...(Array.from(child.children) as HTMLElement[]))
+      else if (rows.some(r => child.contains(r))) collect(child)
+      else bricks.push(child)
+    }
+  }
+  collect(panel)
+  bricks.forEach((b, i) => {
+    b.style.animationDelay = `${Math.min(i, 14) * 60}ms`
+    b.classList.add('brick-drop')
+    b.addEventListener('animationend', function done(e) {
+      if (e.target !== b) return
+      b.classList.remove('brick-drop')
+      b.style.animationDelay = ''
+      b.removeEventListener('animationend', done)
+    })
+  })
 }
 
 
@@ -91,18 +120,19 @@ export default function RightPanel({ activeTab, direction, onNavigate, dark, onT
 
       {/* TAB CONTENT */}
       <div className="tab-content">
-        <AnimatePresence mode="wait" custom={direction}>
+        {/* initial={false}: nothing drops in on first page load, only when switching tabs */}
+        <AnimatePresence mode="wait" custom={direction} initial={false}>
           <motion.div
             key={activeTab}
             ref={panelRef}
             className={`tab-panel${activeTab === 'home' ? ' tab-panel--bleed' : ''}`}
             custom={direction}
-            variants={pageFlipVariants}
+            variants={panelVariants}
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.42, ease: [0.4, 0, 0.2, 1] }}
-            style={{ transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            onAnimationStart={def => { if (def === 'center') dropBricks(panelRef.current) }}
           >
             {activeTab === 'home' && <Home key={resets} onNavigate={onNavigate} dark={dark} onToggleTheme={onToggleTheme} />}
             {activeTab === 'about' && <About key={resets} onNavigate={onNavigate} onOpenProject={name => { setProjectToOpen(name); onNavigate('projects') }} />}
