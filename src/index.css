@@ -1732,7 +1732,7 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 /* ─────────────────────────────────────────────────────────────
    ABOUT ME TAB — a few paragraphs in my own words, then where I've worked
    ───────────────────────────────────────────────────────────── */
-.ab { max-width: 720px; display: flex; flex-direction: column; gap: 56px; padding-top: 8px; }
+.ab { max-width: 980px; display: flex; flex-direction: column; gap: 56px; padding-top: 8px; }
 .ab-p {
   font-family: var(--font-body);
   font-size: 18px;
@@ -1826,8 +1826,16 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   cursor: pointer;
 }
 .pc-card.ab-pcard:hover { transform: translateY(-4px); }
-.ab-pcard .pc-footer { padding: 14px 16px 16px; }
-.ab-pcard .pc-desc { margin: 0; }
+/* photo-first: a tall picture and just the name under it */
+.ab-pcard .pc-media { aspect-ratio: 4 / 3; }
+.ab-pcard-name {
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-black);
+  border-top: 1.5px solid var(--color-border);
+}
 @media (max-width: 760px) {
   .ab-projects { grid-template-columns: 1fr; }
 }
