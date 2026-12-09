@@ -1923,7 +1923,7 @@ body {
 /* with nothing below the contact card, the intro card takes the spare height and the logos sit at its foot */
 .card-top .exp-marquee { margin-top: auto; padding-top: 26px; }
 
-/* ── collage of things I love, filling the spare space in the intro card ── */
+/* ── sticker collage of things I love, filling the spare space in the intro card (static, no hover) ── */
 .lc {
   position: relative;
   flex: 1 1 auto;
@@ -1939,15 +1939,19 @@ body {
   flex-direction: column;
   align-items: center;
   translate: -50% 0;
-  cursor: default;
+  pointer-events: none;
 }
 .lc-piece img {
   height: calc(100% - 26px);
   width: auto;
   max-width: none;
   display: block;
-  box-shadow: 0 6px 14px rgba(26, 19, 10, 0.22);
   user-select: none;
+  /* die-cut sticker: a white border that follows the shape, plus a soft shadow */
+  filter:
+    drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff)
+    drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)
+    drop-shadow(0 4px 7px rgba(26, 19, 10, 0.22));
 }
 .lc-piece figcaption {
   margin-top: 4px;

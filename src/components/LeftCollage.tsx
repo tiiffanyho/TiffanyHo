@@ -1,39 +1,39 @@
 import { motion } from 'framer-motion'
-import coffee from './images/collage/coffee.jpg'
-import nature from './images/collage/nature.jpg'
-import fashion from './images/collage/fashion.jpg'
+import coffee from './images/collage/coffee.png'
+import nature from './images/collage/nature.png'
+import fashion from './images/collage/fashion.png'
+import fruit from './images/collage/fruit.png'
 
 /**
- * A little collage of things I love, in the spare space of the intro card.
- * Each piece is placed by where its centre sits across the card (`x`, in %), how tall it is
- * relative to the collage (`h`, in %, but never more than `maxW` % of the card's width so it
- * can't spill past the edges), a small nudge down (`dy`, px) and its tilt.
- * The group is centred in whatever space is free. Stacking follows the order here.
+ * A little sticker collage of things I love, in the spare space of the intro card.
+ * Each sticker is placed by its centre (`x`, `y`, in % of the collage), its height (`h`, in % of
+ * the collage, but never more than `maxW` % of the card's width so nothing spills past the
+ * edges) and its tilt. Later stickers sit on top of earlier ones.
  */
-const PIECES = [
-  { title: 'coffee', src: coffee, alt: 'Gouache painting of an iced latte on a café table', x: 21, dy: 4, h: 74, maxW: 52, rotate: -6 },
-  { title: 'fashion', src: fashion, alt: 'Painting of a hand holding burgundy slingback heels with bows', x: 79, dy: 10, h: 74, maxW: 52, rotate: 5 },
-  { title: 'nature', src: nature, alt: 'Painting of a big oak tree in a summer meadow', x: 50, dy: -4, h: 88, maxW: 64, rotate: 2 },
+const STICKERS = [
+  { title: 'coffee', src: coffee, alt: 'Sticker of an iced latte with a glass straw', x: 15, y: 44, h: 70, maxW: 58, rotate: -5 },
+  { title: 'fruit', src: fruit, alt: 'Round sticker of a wooden bowl of fresh fruit', x: 86, y: 76, h: 38, maxW: 30, rotate: 6 },
+  { title: 'nature', src: nature, alt: 'Arch-shaped sticker of a big oak tree in a summer meadow', x: 40, y: 38, h: 72, maxW: 60, rotate: 3 },
+  { title: 'fashion', src: fashion, alt: 'Sticker of a hand holding burgundy slingback heels with bows', x: 65, y: 40, h: 64, maxW: 54, rotate: -4 },
 ]
 
 export default function LeftCollage() {
   return (
     <div className="lc" aria-label="Things I love">
-      {PIECES.map((p, i) => {
-        const height = `min(${p.h}cqh, ${p.maxW}cqw)`
+      {STICKERS.map((s, i) => {
+        const height = `min(${s.h}cqh, ${s.maxW}cqw)`
         return (
-        <motion.figure
-          key={p.title}
-          className="lc-piece"
-          style={{ left: `${p.x}%`, top: `calc(50% - ${height} / 2 + ${p.dy}px)`, height, zIndex: i + 1 }}
-          initial={{ opacity: 0, y: 12, rotate: p.rotate + (i % 2 ? 8 : -8) }}
-          animate={{ opacity: 1, y: 0, rotate: p.rotate }}
-          transition={{ delay: 0.3 + i * 0.1, type: 'spring', stiffness: 220, damping: 18 }}
-          whileHover={{ scale: 1.08, rotate: 0, zIndex: 10 }}
-        >
-          <img src={p.src} alt={p.alt} draggable={false} />
-          <figcaption>{p.title}</figcaption>
-        </motion.figure>
+          <motion.figure
+            key={s.title}
+            className="lc-piece"
+            style={{ left: `${s.x}%`, top: `calc(${s.y}% - ${height} / 2)`, height, zIndex: i + 1, rotate: s.rotate }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 + i * 0.08, duration: 0.4 }}
+          >
+            <img src={s.src} alt={s.alt} draggable={false} />
+            <figcaption>{s.title}</figcaption>
+          </motion.figure>
         )
       })}
     </div>
