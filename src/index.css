@@ -1804,27 +1804,25 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 
 .nb-cover {
   position: relative;
+  display: block;
   width: 100%; height: 100%;
-  border: 0; padding: 0; cursor: pointer; font: inherit;
-  border-radius: 4px 12px 12px 4px;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.10), transparent 55%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 14px, rgba(255, 255, 255, 0.06) 14px 16px, transparent 16px),
-    var(--nb-leather);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), inset 0 0 40px rgba(0, 0, 0, 0.35);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border: 0; padding: 0; margin: 0; background: none; cursor: pointer; font: inherit;
 }
-.nb-cover-label {
-  font-family: var(--font-hand); font-size: 46px; font-weight: 700;
-  color: #e9d6b0; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
-  border: 1.5px solid rgba(233, 214, 176, 0.6); border-radius: 8px; padding: 2px 26px 6px;
+/* the painting includes a little margin and the strap tail; size it so the book itself fills the cover */
+.nb-cover-img {
+  position: absolute;
+  left: -15%;
+  top: -1%;
+  width: 117%;
+  height: 102%;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.3));
+  transition: transform 0.25s ease;
 }
-.nb-cover-initials { font-family: var(--font-head); letter-spacing: 0.3em; font-size: 13px; color: rgba(233, 214, 176, 0.8); }
-.nb-cover-band {
-  position: absolute; top: 0; bottom: 0; right: 34px; width: 12px;
-  background: linear-gradient(90deg, #3c2415, #4a2d1b 50%, #3c2415);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
-}
+.nb-cover:hover .nb-cover-img { transform: translateY(-3px); }
 
 /* nav */
 .nb-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 16px; }
@@ -1906,7 +1904,10 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
 .nb-page--single { border-radius: 10px; height: min(560px, 70vh); box-shadow: 0 24px 40px rgba(0, 0, 0, 0.35); }
 .nb-page-inner { height: 100%; }
 /* the cover on a phone fills the page frame */
-.nb-page--single:has(.nb-cover) { padding: 0; background: none; }
+.nb-page--single:has(.nb-cover) { padding: 0 6px 0 48px; background: none; box-shadow: none; overflow: visible; }
+.nb-page--single:has(.nb-cover) .nb-page-inner { display: flex; align-items: center; }
+/* keep the painting's proportions on a phone instead of stretching it to the page */
+.nb--phone .nb-cover { height: auto; aspect-ratio: 0.81; }
 .nb--phone .nb-about { padding-top: 6px; }
 
 @media (prefers-reduced-motion: reduce) {

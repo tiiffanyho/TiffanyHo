@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import coverImg from './images/journal/cover.png'
 import { addEntry, isShared, listEntries, MAX_MESSAGE, MAX_NAME, type Entry } from '../lib/guestbook'
 
 const ENTRIES_PER_PAGE = 3
@@ -223,9 +224,8 @@ function Nav({ at, total, step, canPrev, canNext, go, onCover }: {
 function CoverFace({ onOpen }: { onOpen: () => void }) {
   return (
     <button type="button" className="nb-cover" onClick={onOpen} aria-label="Open the journal">
-      <span className="nb-cover-label">journal</span>
-      <span className="nb-cover-initials">T.H.</span>
-      <span className="nb-cover-band" />
+      {/* a painted leather journal with a wrap strap; the strap's tail hangs past the left edge */}
+      <img className="nb-cover-img" src={coverImg} alt="" draggable={false} />
     </button>
   )
 }
