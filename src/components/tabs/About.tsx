@@ -50,21 +50,28 @@ export default function About({ onNavigate, onOpenProject }: Props) {
           <span className="ab-hl ab-hl--accent">tech meets wellness</span>.
         </p>
 
-        <ul className="ab-exp ab-projects">
+        <div className="ab-projects">
           {WELLNESS.map(w => {
             const p = projects.find(x => x.name === w.name)
             if (!p) return null
             return (
-              <li key={w.name}>
-                <button type="button" className="ab-exp-row" onClick={() => onOpenProject(w.name)}>
-                  <span className="ab-exp-logo ab-proj-thumb">{p.images?.[0] ? <img src={p.images[0]} alt="" /> : p.name[0]}</span>
-                  <span className="ab-exp-company">{p.name}</span>
-                  <span className="ab-exp-role">{w.line}</span>
-                </button>
-              </li>
+              <button type="button" key={w.name} className="pc-card ab-pcard" onClick={() => onOpenProject(w.name)}>
+                <div className="pc-media">
+                  {p.images?.[0]
+                    ? <img src={p.images[0]} alt={p.imageAlts?.[0] ?? `${p.name} preview`} className="pc-img" />
+                    : <div className="pc-placeholder">{p.name[0]}</div>}
+                </div>
+                <div className="pc-footer">
+                  <div className="pc-name">{p.name}</div>
+                  <p className="pc-desc">{w.line.charAt(0).toUpperCase() + w.line.slice(1)}.</p>
+                  <div className="project-tags">
+                    {p.tags.map(t => <span className="tag" key={t}>{t}</span>)}
+                  </div>
+                </div>
+              </button>
             )
           })}
-        </ul>
+        </div>
       </section>
 
       <section aria-label="Experience">
