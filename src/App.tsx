@@ -8,7 +8,9 @@ const TAB_ORDER = ['home', 'about', 'experience', 'projects', 'passions']
 export default function App() {
   // start from the theme index.html already applied (saved choice), so there's no flash or mismatch
   const [dark, setDark] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark')
-  const [activeTab, setActiveTab] = useState('home')
+  // the site opens on About Me, full screen; the first move to another tab brings in the usual layout
+  const [activeTab, setActiveTab] = useState('about')
+  const [intro, setIntro] = useState(true)
   const [direction, setDirection] = useState(0)
 
   useEffect(() => {
@@ -23,12 +25,19 @@ export default function App() {
     const newIdx = TAB_ORDER.indexOf(id)
     setDirection(newIdx > oldIdx ? 1 : -1)
     setActiveTab(id)
+    if (intro) {
+      setIntro(false)
+      // on phones the left column reappears above the tabs, so bring the chosen tab back into view
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        requestAnimationFrame(() => document.querySelector('.right-panel')?.scrollIntoView({ behavior: 'smooth' }))
+      }
+    }
   }
 
   return (
     <>
       <motion.div
-        className="site-shell"
+        className={`site-shell${intro ? ' is-intro' : ''}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}

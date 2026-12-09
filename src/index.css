@@ -1833,3 +1833,40 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   .ab-exp-company { font-size: 18px; }
   .ab-exp-role { grid-column: 2; font-size: 14px; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   FIRST LOAD — About Me fills the screen; picking another tab eases
+   the left column and the panel's frame in around it
+   ───────────────────────────────────────────────────────────── */
+.site-shell { transition: padding 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.left-col {
+  transition:
+    width 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    min-width 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.45s ease 0.4s,
+    transform 0.45s ease 0.4s;
+}
+.resize-handle { transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.right-panel { transition: border-radius 0.7s ease, box-shadow 0.7s ease; }
+
+.site-shell.is-intro { padding: 0; }
+.is-intro .left-col {
+  width: 0;
+  min-width: 0;
+  opacity: 0;
+  transform: translateX(-16px);
+  overflow: hidden;
+  transition: none;
+}
+.is-intro .resize-handle { width: 0; }
+.is-intro .right-panel { border-radius: 0; box-shadow: none; }
+.is-intro .tab-strip { border-radius: 0; }
+.is-intro .ab { margin-inline: auto; padding-top: 6vh; }
+
+@media (max-width: 760px) {
+  .is-intro .left-col { display: none; }
+  .is-intro .right-panel { min-height: 100dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell, .left-col, .resize-handle, .right-panel { transition: none; }
+}
