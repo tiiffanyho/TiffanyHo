@@ -30,13 +30,13 @@ import studySphere11 from '../components/images/projectImages/studySphere/studyS
 import studySphereDesign from '../components/images/projectImages/studySphere/studySphereDesign.png'
 import create from '../components/images/projectImages/createMarkham/create.jpg'
 import create1 from '../components/images/projectImages/createMarkham/create1.avif'
-import rehably1 from '../components/images/projectImages/rehably/rehably1.png'
-import rehably2 from '../components/images/projectImages/rehably/rehably2.png'
-import rehably3 from '../components/images/projectImages/rehably/rehably3.png'
-import rehably4 from '../components/images/projectImages/rehably/rehably4.png'
-import rehably5 from '../components/images/projectImages/rehably/rehably5.png'
-import rehably6 from '../components/images/projectImages/rehably/rehably6.png'
-import rehably7 from '../components/images/projectImages/rehably/rehably7.png'
+import rehably1 from '../components/images/projectImages/rehably/rehably1.jpg'
+import rehably2 from '../components/images/projectImages/rehably/rehably2.jpg'
+import rehably3 from '../components/images/projectImages/rehably/rehably3.jpg'
+import rehably4 from '../components/images/projectImages/rehably/rehably4.jpg'
+import rehably5 from '../components/images/projectImages/rehably/rehably5.jpg'
+import rehably6 from '../components/images/projectImages/rehably/rehably6.jpg'
+import rehably7 from '../components/images/projectImages/rehably/rehably7.jpg'
 import rehablyCover from '../components/images/projectImages/rehably/rehably-cover.jpg'
 import mfsnMap from '../components/images/projectImages/mfsn/farm-map.jpg'
 import mfsnFarmView from '../components/images/projectImages/mfsn/farm-view.jpg'
@@ -225,7 +225,7 @@ export const projects: Project[] = [
       'Rehably screens laid out at an angle: the home page, condition pages and an exercise session',
       'Rehably home page, "Recovery, guided every step of the way", with how it works',
       'Arthritis page with recommended exercises',
-      'Exercise session with the webcam view and a 3 of 10 reps counter',
+      'Sit-to-stand session: a camera view of an older woman on a chair with pose-tracking points, beside a 3 of 10 reps counter',
       'Your Conditions page listing recovery programs',
       'Knee Replacement page with recommended exercises',
       'Stroke Recovery page with recommended exercises',
