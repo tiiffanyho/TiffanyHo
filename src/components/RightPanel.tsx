@@ -7,8 +7,8 @@ import Projects from './tabs/Projects'
 import Passions from './tabs/Passions'
 
 const TABS = [
-  { id: 'home',       label: 'My Desk' },
   { id: 'about',      label: 'About Me' },
+  { id: 'home',       label: 'My Desk' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects',   label: 'Projects' },
   { id: 'passions',   label: 'Passions' },

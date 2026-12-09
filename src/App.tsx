@@ -3,12 +3,12 @@ import { motion } from 'framer-motion'
 import LeftPanel from './components/LeftPanel'
 import RightPanel from './components/RightPanel'
 
-const TAB_ORDER = ['home', 'about', 'experience', 'projects', 'passions']
+const TAB_ORDER = ['about', 'home', 'experience', 'projects', 'passions']
 
 export default function App() {
   // start from the theme index.html already applied (saved choice), so there's no flash or mismatch
   const [dark, setDark] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark')
-  const [activeTab, setActiveTab] = useState('home')
+  const [activeTab, setActiveTab] = useState('about')   // the site opens on About Me
   const [direction, setDirection] = useState(0)
 
   useEffect(() => {

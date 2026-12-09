@@ -1865,7 +1865,7 @@ body {
 .ab-intro { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 36px; align-items: start; }
 .ab-story .ab-p:last-child { margin-bottom: 0; }
 .ab-photo { margin: 6px 0 0; }
-.ab-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 10px; }
+.ab-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; }
 .ab-intro + .ab-projects { margin-top: 28px; }
 @media (max-width: 760px) {
   .ab-intro { grid-template-columns: 1fr; gap: 24px; }
