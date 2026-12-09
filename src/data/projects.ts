@@ -1,4 +1,4 @@
-import brim from '../components/images/projectImages/brim/brim.jpg'
+import brimCover from '../components/images/projectImages/brim/brim-cover.jpg'
 import brimApp1 from '../components/images/projectImages/brim/brimApp1.jpg'
 import brimApp2 from '../components/images/projectImages/brim/brimApp2.jpg'
 import brimApp3 from '../components/images/projectImages/brim/brimApp3.jpg'
@@ -78,9 +78,9 @@ export const projects: Project[] = [
     figma: 'https://www.figma.com/design/QvRq9gAVd5BlCUtOB9cTwG/Brim-hat?node-id=0-1&p=f&t=GKNN95b1F6sOxjzP-0',
     description: 'A QNX-based Raspberry Pi wearable and companion iOS app that detect obstacles and people and speak directions, so blind and low-vision users can walk with confidence. Built at Hack Western 13 (MLH).',
     tags: ['C++17', 'QNX', 'TensorFlow Lite', 'iOS', 'React Native', 'Expo', 'TypeScript', 'Figma'],
-    images: [brim, brimApp1, brimApp2, brimApp3, brimApp4, brimApp5, brimApp6, brimApp7, brimApp8],
+    images: [brimCover, brimApp1, brimApp2, brimApp3, brimApp4, brimApp5, brimApp6, brimApp7, brimApp8],
     imageAlts: [
-      'Brim logo, a bunny in a purple cap, over the line "A wearable helping blind and low-vision people move safely"',
+      'Brim cover: the bunny logo and tagline beside the app warning "Chair ahead, move left."',
       'Brim app welcome screen saying "Hi, I’m Brim."',
       'Setup screen asking you to turn on your hat and connect it',
       'Voice check screen asking "Can you hear me?" with a sample spoken alert',
