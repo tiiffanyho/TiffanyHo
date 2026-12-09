@@ -34,10 +34,9 @@ export default function About({ onNavigate, onOpenProject }: Props) {
         </div>
 
         <p className="ab-p">
-          I&rsquo;ve always liked <span className="ab-hl ab-hl--green">making things</span>. I&rsquo;ll test a recipe
-          five times until it&rsquo;s right, paint in{' '}
-          gouache when I need to
-          slow down, and get way too into turning a messy problem into something that looks good and actually works.
+          I&rsquo;ve always liked <span className="ab-hl ab-hl--green">making things</span>. Ever since I was young
+          I&rsquo;ve loved the arts, from dance to painting to music. These days I build, and I love solving problems
+          into a product that looks good and works.
         </p>
 
         <p className="ab-p">
