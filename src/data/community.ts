@@ -43,7 +43,7 @@ export const community: CommunityItem[] = [
     logo: rougeCampsLogo,
   },
   {
-    role: 'Volunteer',
+    role: 'Camp Counsellor',
     org: 'Alliance Taekwondo',
     location: 'Richmond Hill, ON',
     date: 'Jul 2024',
