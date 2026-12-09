@@ -427,10 +427,6 @@ body {
 .tab:hover  .tab-label { color: var(--color-black); }
 .tab.active .tab-label { color: var(--color-black); }
 
-/* menu button at the start of the tab strip: back to the full view */
-.tab-menu { padding: 0 14px 0 4px; color: var(--color-text-mid); }
-.tab-menu:hover { color: var(--color-black); background: transparent; }
-
 /* light / night toggle at the end of the tab strip */
 .tab-theme {
   margin-left: auto;
@@ -1839,77 +1835,6 @@ body {
   .ab-exp-logo { width: 36px; height: 36px; grid-row: span 2; }
   .ab-exp-company { font-size: 18px; }
   .ab-exp-role { grid-column: 2; font-size: 14px; }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   FIRST LOAD — About Me fills the screen; picking another tab eases
-   the left column and the panel's frame in around it
-   ───────────────────────────────────────────────────────────── */
-.site-shell { transition: padding 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
-.left-col {
-  transition:
-    width 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    min-width 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.45s ease 0.4s,
-    transform 0.45s ease 0.4s;
-}
-.resize-handle { transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
-.right-panel { transition: border-radius 0.7s ease, box-shadow 0.7s ease; }
-
-.site-shell.is-intro { padding: 0; }
-.is-intro .left-col {
-  width: 0;
-  min-width: 0;
-  opacity: 0;
-  transform: translateX(-16px);
-  overflow: hidden;
-  /* going back to the full view: fade the cards out first, then let the panel widen */
-  transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, transform 0.2s ease;
-}
-.is-intro .resize-handle { width: 0; }
-.is-intro .right-panel { border-radius: 0; box-shadow: none; }
-.is-intro .right-panel { flex-direction: row; }
-.is-intro .tab-strip {
-  flex-direction: column;
-  align-items: flex-start;
-  width: 200px;
-  height: auto;
-  padding: calc(6vh + 36px) 0 28px 32px;
-  gap: 4px;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-}
-.is-intro .tab { padding: 10px 14px; border-radius: 8px; }
-.is-intro .tab.active { background: var(--color-surface); }
-.is-intro .tab-indicator { left: 0; right: auto; top: 8px; bottom: 8px; width: 2.5px; height: auto; }
-.is-intro .tab-label { font-size: 13px; }
-.is-intro .tab-theme { margin-left: 0; margin-top: auto; padding: 10px 14px; }
-.is-intro .tab-content { overflow-y: auto; }
-/* keep the story centred on the page as a whole, not just the space beside the tabs */
-.is-intro .ab { transform: translateX(-100px); }
-
-/* after the opening screen, the top bar drops in */
-.after-intro .tab-strip { animation: tabs-drop 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both; }
-@keyframes tabs-drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
-.is-intro .ab { margin-inline: auto; padding-top: 6vh; }
-
-@media (max-width: 760px) {
-  .is-intro .left-col { display: none; }
-  /* phones keep the tabs across the top: there's no room for a side column */
-  .is-intro .right-panel { flex-direction: column; }
-  .is-intro .tab-strip { flex-direction: row; align-items: stretch; width: 100%; height: 44px; padding: 0 12px; gap: 0; background: var(--color-surface-mid); border-bottom: 1px solid var(--color-border); }
-  .is-intro .tab { padding: 0 14px; border-radius: 0; }
-  .is-intro .tab.active { background: var(--color-white); }
-  .is-intro .tab-indicator { left: 8px; right: 8px; top: auto; bottom: 0; width: auto; height: 2.5px; }
-  .is-intro .tab-label { font-size: 12px; }
-  .is-intro .tab-theme { margin-top: 0; margin-left: auto; padding: 0 4px 0 16px; }
-  .is-intro .ab { transform: none; }
-  .is-intro .right-panel { min-height: 100dvh; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .site-shell, .left-col, .resize-handle, .right-panel { transition: none; }
-  .after-intro .tab-strip { animation: none; }
 }
 
 /* bookshelf pop-up: the book I'm reading */
