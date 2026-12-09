@@ -1879,7 +1879,9 @@ body {
 .ab-story .ab-p .ab-uw { font-weight: inherit; font-style: italic; color: var(--color-brown, #8a5a2b); }
 .ab-story .ab-p { margin: 0; }
 .ab-photo { margin: 0; }
-.ab-photo img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 55% 55%; }
+.ab-photo { overflow: hidden; }
+/* framed like the original crop: head to jeans, zoomed in a touch past the wall edges */
+.ab-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 47% 72%; transform: scale(1.18); transform-origin: 47% 58%; }
 .ab-intro + .ab-projects { margin-top: 28px; }
 @media (max-width: 760px) {
   .ab-intro { grid-template-columns: 1fr; gap: 24px; }
