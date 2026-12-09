@@ -3,6 +3,7 @@ import createLogo from '../components/images/logos/createIcon.png'
 import rougeCampsLogo from '../components/images/logos/rougeCampsIcon.png'
 import abDanceLogo from '../components/images/logos/abDanceIcon.png'
 import allianceTkdLogo from '../components/images/logos/allianceTkdIcon.png'
+import uwcsaLogo from '../components/images/logos/uwcsaIcon.png'
 
 export interface CommunityItem {
   role: string
@@ -13,6 +14,13 @@ export interface CommunityItem {
 }
 
 export const community: CommunityItem[] = [
+  {
+    role: 'Volunteer',
+    org: 'UW Chinese Student Association (UWCSA)',
+    location: 'Waterloo, ON',
+    date: 'Present',
+    logo: uwcsaLogo,
+  },
   {
     role: 'Executive Technology Chairperson',
     org: 'CREATE Markham · Non-profit Organization',
