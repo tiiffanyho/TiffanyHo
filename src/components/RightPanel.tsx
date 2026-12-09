@@ -25,12 +25,11 @@ interface Props {
   activeTab: string
   direction: number
   onNavigate: (id: string) => void
-  onOpenTerminal: () => void
   dark: boolean
   onToggleTheme: () => void
 }
 
-export default function RightPanel({ activeTab, direction, onNavigate, onOpenTerminal, dark, onToggleTheme }: Props) {
+export default function RightPanel({ activeTab, direction, onNavigate, dark, onToggleTheme }: Props) {
   // clicking the tab you're already on resets it (e.g. closes an open project)
   const [resets, setResets] = useState(0)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -64,13 +63,6 @@ export default function RightPanel({ activeTab, direction, onNavigate, onOpenTer
             <span className="tab-label">{tab.label}</span>
           </button>
         ))}
-        <button
-          className="tab tab-terminal"
-          onClick={onOpenTerminal}
-          aria-label="Open terminal"
-        >
-          <span className="tab-label">Terminal</span>
-        </button>
         {/* theme toggle */}
         <button
           className="tab tab-theme"

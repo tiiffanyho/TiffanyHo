@@ -2,14 +2,12 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import LeftPanel from './components/LeftPanel'
 import RightPanel from './components/RightPanel'
-import TerminalModal from './components/TerminalModal'
 
 const TAB_ORDER = ['home', 'about', 'experience', 'projects', 'passions']
 
 export default function App() {
   // start from the theme index.html already applied (saved choice), so there's no flash or mismatch
   const [dark, setDark] = useState(() => document.documentElement.getAttribute('data-theme') === 'dark')
-  const [terminalOpen, setTerminalOpen] = useState(false)
   const [activeTab, setActiveTab] = useState('home')
   const [direction, setDirection] = useState(0)
 
@@ -41,20 +39,10 @@ export default function App() {
           activeTab={activeTab}
           direction={direction}
           onNavigate={navigate}
-          onOpenTerminal={() => setTerminalOpen(true)}
           dark={dark}
           onToggleTheme={() => setDark(d => !d)}
         />
       </motion.div>
-
-      {terminalOpen && (
-        <TerminalModal
-          dark={dark}
-          onToggleTheme={() => setDark(d => !d)}
-          onNavigate={navigate}
-          onClose={() => setTerminalOpen(false)}
-        />
-      )}
     </>
   )
 }

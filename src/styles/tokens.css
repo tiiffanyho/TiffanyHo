@@ -9,7 +9,6 @@
   --color-bg:           #ede5d8;   /* page */
   --color-white:        #faf6ef;   /* cards */
   --color-black:        #1f1a16;   /* main ink: headings, body text */
-  --color-accent:       #bf6e6e;   /* terminal error text only */
   --color-blue:         #8a5a2b;   /* the accent: buttons, links, highlights */
   --color-accent-hover: #74491f;
   --color-on-accent:    #faf6ef;   /* text on an accent background */
@@ -32,7 +31,6 @@
   --font-body: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'Courier New', Courier, monospace;
   --font-hand: 'Caveat', cursive;
-  --font-terminal: 'JetBrains Mono', 'Courier New', Courier, monospace;
 
   /* ── Spacing & Shape ─────────────────────────────────────── */
   --gap:        12px;
