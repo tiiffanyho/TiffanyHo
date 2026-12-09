@@ -35,7 +35,7 @@ export default function About({ onNavigate, onOpenProject }: Props) {
 
         <p className="ab-p">
           I&rsquo;ve always liked <span className="ab-hl ab-hl--green">making things</span>. Ever since I was young
-          I&rsquo;ve loved the arts, from dancing, painting, and designing, it&rsquo;s my happy place. So now these days I build, and I love solving problems
+          I&rsquo;ve loved the arts, from dancing and painting to designing; it&rsquo;s my happy place. These days I build, and I love solving problems
           into a product that looks good and works.
         </p>
 
