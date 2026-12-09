@@ -23,6 +23,7 @@ export default function About({ onNavigate, onOpenProject }: Props) {
         <div className="ab-intro">
         <figure className="ab-photo"><img src={mePhoto} alt="Photo of Tiffany Ho" /></figure>
         <div className="ab-story">
+        <p className="ab-kicker">hi, i&rsquo;m tiffany</p>
         <p className="ab-p">
           I study Systems Design Engineering at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
           Rich Media in Toronto.
