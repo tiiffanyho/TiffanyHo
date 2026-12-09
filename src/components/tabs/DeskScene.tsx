@@ -6,8 +6,9 @@ import deskDuskMobile from '../images/home/desk-dusk-mobile.jpg'
 import deskNight from '../images/home/desk-night.jpg'
 import deskNightMobile from '../images/home/desk-night-mobile.jpg'
 import mePhoto from '../images/home/me.jpg'
+import Notebook from '../Notebook'
 
-/** The polaroid in the "hi, it's me!" card. To swap it, import a different image above and point this at it. */
+/** The polaroid in the notebook's "hi, it's me!" page. To swap it, import a different image above and point this at it. */
 const ME_PHOTO = mePhoto
 import { trips, wishlist, type TripPhoto } from '../../data/travel'
 
@@ -297,7 +298,7 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
         })}
       </div>
 
-      {/* the chair opens a little "about me" card; it covers the whole page, not just the painting */}
+      {/* the chair opens my journal; it covers the whole page, not just the painting */}
       {createPortal(<AnimatePresence>
         {meOpen && (
           <motion.div
@@ -307,32 +308,12 @@ export default function DeskScene({ onAction, dark, onToggleTheme }: Props) {
             exit={{ opacity: 0 }}
             onClick={() => setMeOpen(false)}
           >
-            <motion.div
-              className="desk-me"
-              role="dialog"
-              aria-modal="true"
-              aria-label="About me"
-              initial={{ opacity: 0, y: 20, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.94 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-              onClick={e => e.stopPropagation()}
-            >
-              <button type="button" className="desk-me-close" aria-label="Close" onClick={() => setMeOpen(false)}>×</button>
-              <div className="desk-me-photo"><img src={ME_PHOTO} alt="Photo of Tiffany Ho" /></div>
-              <div className="desk-me-body">
-                <h2 className="desk-me-hi">hi, it&rsquo;s me!</h2>
-                <ul className="desk-me-facts">
-                  <li>SYDE @ UWaterloo · building at Rich Media</li>
-                  <li>Markham ↔ Waterloo</li>
-                  <li>into coffee, nature, health &amp; wellness</li>
-                </ul>
-                <div className="desk-me-actions">
-                  <button type="button" className="desk-me-btn desk-me-btn--primary" onClick={() => act('life')}>See photos →</button>
-                  <button type="button" className="desk-me-btn desk-me-btn--secondary" onClick={() => act('passions')}>What I love →</button>
-                </div>
-              </div>
-            </motion.div>
+            <Notebook
+              photo={ME_PHOTO}
+              onClose={() => setMeOpen(false)}
+              onPhotos={() => act('life')}
+              onPassions={() => act('passions')}
+            />
           </motion.div>
         )}
       </AnimatePresence>, document.body)}
