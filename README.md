@@ -1,4 +1,4 @@
-# Tiffany Ho — Portfolio
+# Tiffany Ho Portfolio
 
 My personal site: **[tiffanycho.com](https://tiffanycho.com)**
 
