@@ -36,7 +36,7 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
     listEntries().then(setEntries).catch(e => setLoadError(String(e.message ?? e)))
   }, [])
 
-  // the cover opens once, when the notebook first appears
+  // the cover opens when the notebook first appears; visitors can flip back to it and open it again
   const [coverOpen, setCoverOpen] = useState(false)
   const [coverGone, setCoverGone] = useState(false)
   useEffect(() => {
@@ -65,12 +65,24 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
   const step = isPhone ? 1 : 2
   const [at, setAt] = useState(0)             // index of the first visible page
   const [turn, setTurn] = useState<0 | 1 | -1>(0)
-  const canPrev = at > 0
-  const canNext = at + step < pages.length
+  const [coverBusy, setCoverBusy] = useState(false)
+  // on a spread the cover is its own state; on a phone it's simply page -1
+  const onCover = isPhone ? at === -1 : !coverOpen
+  const canPrev = isPhone ? at > -1 : at > 0 || coverOpen
+  const canNext = onCover || at + step < pages.length
+
+  function openCover() { setCoverBusy(true); setCoverOpen(true) }
+  function closeCover() {
+    setCoverBusy(true)
+    setCoverGone(false)                                  // show the cover again, still lying open on the left
+    requestAnimationFrame(() => setCoverOpen(false))     // then swing it shut
+  }
 
   function go(dir: 1 | -1) {
-    if (turn || (dir === 1 && !canNext) || (dir === -1 && !canPrev)) return
+    if (turn || coverBusy || (dir === 1 && !canNext) || (dir === -1 && !canPrev)) return
     if (isPhone) { setAt(a => a + dir); return }
+    if (dir === 1 && !coverOpen) return openCover()
+    if (dir === -1 && at === 0) return closeCover()
     setTurn(dir)
   }
   function finishTurn() {
@@ -123,11 +135,11 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
               exit={{ opacity: 0, x: -30 }}
               transition={{ duration: 0.22 }}
             >
-              {page(at)}
+              {at === -1 ? <CoverFace onOpen={() => go(1)} /> : page(at)}
             </motion.div>
           </AnimatePresence>
         </div>
-        <Nav at={at} total={pages.length} step={1} canPrev={canPrev} canNext={canNext} go={go} />
+        <Nav at={at} total={pages.length} step={1} canPrev={canPrev} canNext={canNext} go={go} onCover={onCover} />
       </motion.div>
     )
   }
@@ -157,23 +169,17 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
         <div className="nb-spine" aria-hidden="true" />
 
         {/* the cover: swings open to the left, its inside becomes the left page */}
-        {!coverGone && (
-          <motion.div
-            className="nb-sheet nb-sheet--cover"
-            aria-hidden="true"
-            initial={false}
-            animate={{ rotateY: coverOpen ? -180 : 0 }}
-            transition={{ duration: 0.9, ease: [0.45, 0.05, 0.25, 1] }}
-            onAnimationComplete={() => coverOpen && setCoverGone(true)}
-          >
-            <div className="nb-face nb-face--front nb-cover">
-              <span className="nb-cover-label">journal</span>
-              <span className="nb-cover-initials">T.H.</span>
-              <span className="nb-cover-band" />
-            </div>
-            <div className="nb-face nb-face--back nb-page">{page(0)}</div>
-          </motion.div>
-        )}
+        <motion.div
+          className="nb-sheet nb-sheet--cover"
+          initial={false}
+          animate={{ rotateY: coverOpen ? -180 : 0 }}
+          transition={{ duration: 0.9, ease: [0.45, 0.05, 0.25, 1] }}
+          onAnimationComplete={() => { setCoverBusy(false); if (coverOpen) setCoverGone(true) }}
+          style={{ display: coverGone ? 'none' : undefined, pointerEvents: coverOpen ? 'none' : 'auto' }}
+        >
+          <div className="nb-face nb-face--front"><CoverFace onOpen={() => go(1)} /></div>
+          <div className="nb-face nb-face--back nb-page">{page(0)}</div>
+        </motion.div>
 
         {/* a page being turned */}
         {turn !== 0 && (
@@ -192,27 +198,37 @@ export default function Notebook({ photo, onClose, onPhotos, onPassions }: Props
         )}
       </div>
 
-      <Nav at={at} total={pages.length} step={2} canPrev={canPrev} canNext={canNext} go={go} />
+      <Nav at={at} total={pages.length} step={2} canPrev={canPrev} canNext={canNext} go={go} onCover={onCover} />
       {!isShared && <p className="nb-note">Entries are saved on this device until the shared guestbook is connected.</p>}
     </motion.div>
   )
 }
 
-function Nav({ at, total, step, canPrev, canNext, go }: {
-  at: number; total: number; step: number; canPrev: boolean; canNext: boolean; go: (d: 1 | -1) => void
+function Nav({ at, total, step, canPrev, canNext, go, onCover }: {
+  at: number; total: number; step: number; canPrev: boolean; canNext: boolean; go: (d: 1 | -1) => void; onCover: boolean
 }) {
   const spread = Math.floor(at / step) + 1
   const spreads = Math.ceil(total / step)
   return (
     <div className="nb-nav">
       <button type="button" className="nb-arrow" onClick={() => go(-1)} disabled={!canPrev} aria-label="Previous page">←</button>
-      <span className="nb-count">{spread} / {spreads}</span>
+      <span className="nb-count">{onCover ? 'cover' : `${spread} / ${spreads}`}</span>
       <button type="button" className="nb-arrow" onClick={() => go(1)} disabled={!canNext} aria-label="Next page">→</button>
     </div>
   )
 }
 
 /* ── pages ─────────────────────────────────────────────── */
+
+function CoverFace({ onOpen }: { onOpen: () => void }) {
+  return (
+    <button type="button" className="nb-cover" onClick={onOpen} aria-label="Open the journal">
+      <span className="nb-cover-label">journal</span>
+      <span className="nb-cover-initials">T.H.</span>
+      <span className="nb-cover-band" />
+    </button>
+  )
+}
 
 function HelloPage({ photo }: { photo: string }) {
   return (
