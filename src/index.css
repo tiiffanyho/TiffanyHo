@@ -1361,43 +1361,47 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
-/* chair → "about me" card */
+/* chair → "about me" card and globe → travel postcard.
+   The overlay covers the whole page, so the side panels dim and blur along with the painting. */
 .desk-me-scrim {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 20;
+  z-index: 1000;
   display: flex;
-  align-items: center;
+  align-items: safe center;   /* a card taller than the screen keeps its top reachable */
   justify-content: center;
-  background: rgba(26, 19, 10, 0.35);
-  backdrop-filter: blur(2px);
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   padding: 20px;
 }
-/* if a card is taller than the scene, keep its top reachable instead of clipping it */
-.desk-me-scrim { align-items: safe center; }
 .desk-me {
   position: relative;
   display: flex;
-  gap: 20px;
+  gap: 28px;
   align-items: center;
-  max-width: 520px;
-  background: #faf6ef;
-  color: #1f1a16;
+  max-width: 560px;
+  background: var(--color-white);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  padding: 18px 22px 18px 18px;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+  padding: 26px 30px 26px 28px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
 }
 .desk-me-close {
   position: absolute;
-  top: 6px;
-  right: 10px;
+  top: 8px;
+  right: 12px;
   border: 0;
   background: none;
   font-size: 24px;
   line-height: 1;
-  color: #6b5e52;
+  color: var(--color-text-mid);
   cursor: pointer;
 }
+.desk-me-close:hover { color: var(--color-text); }
+/* the polaroid is the only tilted thing; it stays white like a real print in both modes */
 .desk-me-photo {
   flex-shrink: 0;
   width: 150px;
@@ -1407,26 +1411,33 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   transform: rotate(-3deg);
 }
 .desk-me-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; }
-.desk-me-hi { font-family: var(--font-hand); font-size: 24px; font-weight: 700; color: #8a5a2b; margin: 0; }
+.desk-me-body { min-width: 0; }
+.desk-me-hi { font-family: var(--font-hand); font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--color-blue); margin: 0 0 10px; }
 .desk-me-name { font-family: var(--font-head); font-size: 30px; font-weight: 700; margin: 0 0 8px; line-height: 1.1; }
-.desk-me-facts { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-body); font-size: 13.5px; color: #4a3f35; }
-.desk-me-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.desk-me-actions button {
+.desk-me-facts { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 8px; font-family: var(--font-body); font-size: 13.5px; line-height: 1.45; color: var(--color-text-mid); }
+.desk-me-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.desk-me-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #faf6ef;
-  background: #8a5a2b;
-  border: 0;
   border-radius: 6px;
-  padding: 7px 12px;
+  border: 1.5px solid var(--color-blue);
   cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.desk-me-actions button:hover { background: #74491f; }
-@media (max-width: 760px) {
-  .desk-me { flex-direction: column; text-align: center; }
+.desk-me-btn--primary { background: var(--color-blue); color: var(--color-on-accent); }
+.desk-me-btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.desk-me-btn--secondary { background: transparent; color: var(--color-blue); }
+.desk-me-btn--secondary:hover { border-color: var(--color-accent-hover); color: var(--color-accent-hover); }
+/* narrow screens: photo on top, text below */
+@media (max-width: 560px) {
+  .desk-me { flex-direction: column; text-align: center; padding: 28px 24px 24px; gap: 22px; }
   .desk-me-facts { align-items: center; }
   .desk-me-actions { justify-content: center; }
 }
@@ -1450,17 +1461,17 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #8a5a2b;
+  color: var(--color-blue);
   background: transparent;
-  border: 1.5px solid #d8ccb9;
+  border: 1.5px solid var(--color-border);
   border-radius: 999px;
   padding: 6px 14px;
   cursor: pointer;
 }
-.desk-travel-tab:hover { border-color: #8a5a2b; }
-.desk-travel-tab.is-active { background: #8a5a2b; border-color: #8a5a2b; color: #faf6ef; }
-.desk-travel-when { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a5a2b; }
-.desk-travel-note { font-family: var(--font-hand); font-size: 18px; line-height: 1.15; color: #4a3f35; margin: 0 0 8px; }
+.desk-travel-tab:hover { border-color: var(--color-blue); }
+.desk-travel-tab.is-active { background: #8a5a2b; border-color: var(--color-blue); color: #faf6ef; }
+.desk-travel-when { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-blue); }
+.desk-travel-note { font-family: var(--font-hand); font-size: 18px; line-height: 1.15; color: var(--color-text-mid); margin: 0 0 8px; }
 .desk-travel-photos { columns: 3 160px; column-gap: 10px; }
 /* small trips: two wider columns so the photos fill the card evenly */
 .desk-travel-photos--few { columns: 2; }
@@ -1470,14 +1481,14 @@ a.rd-row:hover .rd-title { text-decoration: underline; }
   margin: 0 0 10px;
   padding: 0;
   border: 0;
-  background: #ebe2d4;
+  background: var(--color-surface);
   overflow: hidden;
   break-inside: avoid;
   cursor: zoom-in;
 }
 .desk-travel-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
 .desk-travel-photo:hover img { transform: scale(1.03); }
-.desk-travel-wish { font-family: var(--font-body); font-size: 13px; color: #4a3f35; margin: 0; }
+.desk-travel-wish { font-family: var(--font-body); font-size: 13px; color: var(--color-text-mid); margin: 0; }
 .desk-travel-zoom {
   position: fixed;
   inset: 0;
