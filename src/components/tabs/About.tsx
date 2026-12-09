@@ -18,9 +18,7 @@ interface Props {
 export default function About({ onNavigate }: Props) {
   return (
     <div className="ab">
-      <section>
-        <h2 className="ab-heading">about me</h2>
-
+      <section aria-label="About me">
         <p className="ab-p">
           My name&rsquo;s Tiffany, and I&rsquo;m a student at <strong className="ab-uw">Waterloo</strong> studying{' '}
           <Note tip="part engineering, part design: figuring out how people, tools and systems fit together">
@@ -43,8 +41,7 @@ export default function About({ onNavigate }: Props) {
         </p>
       </section>
 
-      <section>
-        <h2 className="ab-heading">experience</h2>
+      <section aria-label="Experience">
         <ul className="ab-exp">
           {experiences.map(e => {
             const [company] = e.company.split(' · ')
