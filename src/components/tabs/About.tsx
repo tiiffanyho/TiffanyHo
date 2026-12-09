@@ -1,5 +1,6 @@
 import { experiences } from '../../data/experience'
 import { projects } from '../../data/projects'
+import DrawnLine from '../DrawnLine'
 import mePhoto from '../images/life/portrait.jpg'
 
 /** The projects at the spot where tech meets wellness, in my own words. */
@@ -43,6 +44,8 @@ export default function About({ onNavigate, onOpenProject }: Props) {
           gymnastics, and now it&rsquo;s hiking and snowboarding. Lately I&rsquo;ve been building at the spot where{' '}
           <span className="ab-hl ab-hl--accent">tech meets wellness</span>.
         </p>
+
+        <DrawnLine className="ab-line" />
 
         <div className="ab-projects">
           {WELLNESS.map(w => {

@@ -1817,9 +1817,9 @@ body {
   position: relative;
   /* takes the card's spare room (up to a point) so the stickers are as big as they can be,
      sitting right under "i love..." */
-  flex: 1 1 auto;
-  min-height: 190px;
-  max-height: 290px;
+  /* a set height (not a flex share) so the stickers always have a real box to size from */
+  flex: none;
+  height: clamp(190px, 32vh, 290px);
   margin: 8px 0 0;
   container-type: size;   /* pieces size themselves from this box */
 }
@@ -1889,3 +1889,9 @@ body {
 }
 /* the story paragraphs run the full width, to the same right edge as the photo and cards */
 .ab .ab-p { max-width: none; }
+
+/* a hand-drawn line that draws itself in between the story and the projects */
+.drawn-line { display: block; width: 100%; height: auto; overflow: visible; color: var(--color-blue); }
+.ab-line { margin: 6px 0 22px; }
+@media (prefers-reduced-motion: reduce) { .drawn-line path { stroke-dasharray: none !important; opacity: 1 !important; } }
+
