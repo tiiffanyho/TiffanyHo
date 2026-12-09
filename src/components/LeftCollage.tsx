@@ -12,7 +12,7 @@ import fruit from './images/collage/fruit.png'
  */
 const STICKERS = [
   { title: 'nature', src: nature, alt: 'Arch-shaped sticker of a big oak tree in a summer meadow', x: 17, top: 14, h: 70, maxW: 44, rotate: 3 },
-  { title: 'fruit', src: fruit, alt: 'Round sticker of a wooden bowl of fresh fruit', x: 86, top: 40, h: 54, maxW: 36, rotate: 5 },
+  { title: 'food', src: fruit, alt: 'Round sticker of a wooden bowl of fresh fruit', x: 86, top: 40, h: 54, maxW: 36, rotate: 5 },
   { title: 'coffee', src: coffee, alt: 'Sticker of an iced latte with a glass straw', x: 40, top: 12, h: 84, maxW: 56, rotate: -5 },
   { title: 'fashion', src: fashion, alt: 'Sticker of a hand holding burgundy slingback heels with bows', x: 62, top: 8, h: 80, maxW: 52, rotate: -4 },
 ]

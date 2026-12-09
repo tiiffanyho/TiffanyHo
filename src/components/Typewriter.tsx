@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react'
 
 const TEXT =
-  'Hey! I\'m Tiffany, a Systems Design Engineer @ The University of Waterloo! ' +
-  'I love to build software that do useful things, and I like making them better. ' +
-  'Motivated by curiosity, caffeine, and the joy of watching an idea become real. ' +
-  'Most importantly, I\'m chasing the same thing: build, learn, repeat.'
+  'Building tech for the way people move, heal, and feel.'
 
 const TYPE_SPEED  = 12   // ms per character
 const BLUE_WINDOW = 18   // how many recent characters stay blue

@@ -35,14 +35,13 @@ export default function About({ onNavigate, onOpenProject }: Props) {
 
         <p className="ab-p">
           I&rsquo;ve always liked <span className="ab-hl ab-hl--green">making things</span>. Ever since I was young
-          I&rsquo;ve loved the arts, from dance to painting to music. These days I build, and I love solving problems
+          I&rsquo;ve loved the arts, from dancing, painting, and designing, it&rsquo;s my happy place. So now these days I build, and I love solving problems
           into a product that looks good and works.
         </p>
 
         <p className="ab-p">
-          When I&rsquo;m not building, I&rsquo;m usually outside or holding a coffee. I grew up doing dance and
-          gymnastics, and now it&rsquo;s hiking and snowboarding. Lately I&rsquo;ve been building at the spot where{' '}
-          <span className="ab-hl ab-hl--accent">tech meets wellness</span>.
+          Lately I&rsquo;ve been building at the spot where{' '}
+          <span className="ab-hl ab-hl--accent">tech meets sustainability and health</span>.
         </p>
 
         <div className="ab-projects">
