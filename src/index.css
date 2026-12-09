@@ -1860,3 +1860,21 @@ body {
 .card-top .left-resume-btn { margin-top: 16px; }
 .card-top .lc-label { margin-top: 22px; }
 .card-top .tw-block { margin-top: 14px; }
+
+/* About Me: photo on the left, story on the right */
+.ab-intro { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 36px; align-items: start; }
+.ab-story .ab-p:last-child { margin-bottom: 0; }
+.ab-photo {
+  margin: 6px 0 0;
+  background: #fff;
+  padding: 10px 10px 34px;
+  box-shadow: 0 8px 20px rgba(26, 19, 10, 0.18);
+  transform: rotate(-3deg);
+}
+.ab-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; }
+.ab-intro + .ab-projects { margin-top: 28px; }
+@media (max-width: 760px) {
+  .ab-intro { grid-template-columns: 1fr; gap: 24px; }
+  .ab-photo { width: min(220px, 70%); justify-self: center; }
+}
+

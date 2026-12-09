@@ -1,5 +1,6 @@
 import { experiences } from '../../data/experience'
 import { projects } from '../../data/projects'
+import mePhoto from '../images/home/me.jpg'
 
 /** The projects at the spot where tech meets wellness, in my own words. */
 const WELLNESS = [
@@ -18,6 +19,10 @@ export default function About({ onNavigate, onOpenProject }: Props) {
   return (
     <div className="ab">
       <section aria-label="About me">
+        {/* a photo of me on the left, my story on the right */}
+        <div className="ab-intro">
+        <figure className="ab-photo"><img src={mePhoto} alt="Photo of Tiffany Ho" /></figure>
+        <div className="ab-story">
         <p className="ab-p">
           My name&rsquo;s Tiffany. I study Systems Design Engineering at <strong className="ab-uw">The University of Waterloo</strong>, and right now I&rsquo;m building client-facing tools at
           Rich Media in Toronto.
@@ -35,6 +40,8 @@ export default function About({ onNavigate, onOpenProject }: Props) {
           gymnastics, and now it&rsquo;s hiking and snowboarding. Lately I&rsquo;ve been building at the spot where{' '}
           <span className="ab-hl ab-hl--accent">tech meets wellness</span>.
         </p>
+        </div>
+        </div>
 
         <div className="ab-projects">
           {WELLNESS.map(w => {
