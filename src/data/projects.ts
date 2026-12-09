@@ -37,6 +37,7 @@ import rehably4 from '../components/images/projectImages/rehably/rehably4.png'
 import rehably5 from '../components/images/projectImages/rehably/rehably5.png'
 import rehably6 from '../components/images/projectImages/rehably/rehably6.png'
 import rehably7 from '../components/images/projectImages/rehably/rehably7.png'
+import rehablyCover from '../components/images/projectImages/rehably/rehably-cover.jpg'
 import mfsnMap from '../components/images/projectImages/mfsn/farm-map.jpg'
 import mfsnFarmView from '../components/images/projectImages/mfsn/farm-view.jpg'
 import mfsnAdmin from '../components/images/projectImages/mfsn/farm-admin.jpg'
@@ -219,11 +220,12 @@ export const projects: Project[] = [
     figma: 'https://www.figma.com/design/7X7bczaY0O6gDtwFbzUFof/Rehably?node-id=0-1&t=2bA1AOcMW5M1i3sM-1',
     description: 'A web-based rehabilitation companion for older adults managing chronic conditions at home.',
     tags: ['HTML/CSS', 'JS', 'Figma', 'MediaPipe', 'Python'],
-    images: [rehably3, rehably1, rehably2, rehably4, rehably5, rehably6, rehably7],
+    images: [rehablyCover, rehably1, rehably2, rehably3, rehably4, rehably5, rehably6, rehably7],
     imageAlts: [
-      'Exercise session with the webcam view and a 3 of 10 reps counter',
+      'Rehably cover: the app name and tagline beside a pose-tracked figure doing a sit-to-stand, with a 3 of 10 reps counter',
       'Rehably home page, "Recovery, guided every step of the way", with how it works',
       'Arthritis page with recommended exercises',
+      'Exercise session with the webcam view and a 3 of 10 reps counter',
       'Your Conditions page listing recovery programs',
       'Knee Replacement page with recommended exercises',
       'Stroke Recovery page with recommended exercises',
