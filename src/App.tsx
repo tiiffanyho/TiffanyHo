@@ -4,7 +4,7 @@ import LeftPanel from './components/LeftPanel'
 import RightPanel from './components/RightPanel'
 import TerminalModal from './components/TerminalModal'
 
-const TAB_ORDER = ['home', 'experience', 'projects', 'passions']
+const TAB_ORDER = ['home', 'about', 'experience', 'projects', 'passions']
 
 export default function App() {
   // start from the theme index.html already applied (saved choice), so there's no flash or mismatch

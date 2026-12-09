@@ -1,12 +1,14 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Home from './tabs/Home'
+import About from './tabs/About'
 import Experience from './tabs/Experience'
 import Projects from './tabs/Projects'
 import Passions from './tabs/Passions'
 
 const TABS = [
   { id: 'home',       label: 'My Desk' },
+  { id: 'about',      label: 'About Me' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects',   label: 'Projects' },
   { id: 'passions',   label: 'Passions' },
@@ -108,6 +110,7 @@ export default function RightPanel({ activeTab, direction, onNavigate, onOpenTer
             style={{ transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
           >
             {activeTab === 'home' && <Home key={resets} onNavigate={onNavigate} dark={dark} onToggleTheme={onToggleTheme} />}
+            {activeTab === 'about' && <About key={resets} onNavigate={onNavigate} />}
             {activeTab === 'experience' && <Experience key={resets} />}
             {activeTab === 'projects' && <Projects key={resets} />}
             {activeTab === 'passions' && <Passions key={resets} />}
