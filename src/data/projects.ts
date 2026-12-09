@@ -195,7 +195,7 @@ export const projects: Project[] = [
     tags: ['React', 'TypeScript', 'Vite', 'Zustand', 'Gemini API', 'Figma'],
     images: [receiptJars, receiptJars1, receiptJars2, receiptJars3],
     imageAlts: [
-      'Example board: receipts, photos and stickers arranged into a collage',
+      'ReceiptJars title over a board of receipts, photos and stickers arranged into a collage',
       'Intro screen about finding meaning in small everyday purchases, beside receipt stickers',
       'Feature list: scans receipts, tracks spending, and turns receipts into stickers for collages',
       'Upload receipt and add photos screens, with smart tracking, budget tracking and collage features listed',
