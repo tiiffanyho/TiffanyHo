@@ -1810,7 +1810,7 @@ body {
 .desk-shelf-link { margin-top: 16px; text-decoration: none; }
 
 /* with nothing below the contact card, the intro card takes the spare height and the logos sit at its foot */
-.card-top .exp-marquee { margin-top: auto; padding-top: 26px; }
+.card-top .exp-marquee { margin-top: auto; padding-top: 14px; }
 
 /* ── sticker collage of things I love, filling the spare space in the intro card (static, no hover) ── */
 .lc {
@@ -1819,7 +1819,8 @@ body {
      sitting right under "i love..." */
   /* a set height (not a flex share) so the stickers always have a real box to size from */
   flex: none;
-  height: clamp(190px, 32vh, 290px);
+  /* sized to whatever the window leaves after the rest of the column, so the contact box always fits */
+  height: clamp(150px, calc(100vh - 547px), 290px);
   margin: 8px 0 0;
   container-type: size;   /* pieces size themselves from this box */
 }
@@ -1858,7 +1859,7 @@ body {
 
 /* "i love..." + the collage float in the space below the resume button */
 .card-top .left-resume-btn { margin-top: 16px; }
-.card-top .lc-label { margin-top: 22px; }
+.card-top .lc-label { margin-top: 14px; }
 .card-top .tw-block { margin-top: 14px; }
 
 /* About Me: photo on the left, story on the right */
@@ -1892,6 +1893,6 @@ body {
 
 /* a hand-drawn line that draws itself in between the story and the projects */
 .drawn-line { display: block; width: 100%; height: auto; overflow: visible; color: var(--color-blue); }
-.ab-line { max-width: 460px; margin: 22px 0 0; }
+.ab-line { max-width: 460px; margin: -12px 0 0; }
 @media (prefers-reduced-motion: reduce) { .drawn-line path { stroke-dasharray: none !important; opacity: 1 !important; } }
 
