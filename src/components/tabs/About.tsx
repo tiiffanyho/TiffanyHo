@@ -44,9 +44,9 @@ export default function About({ onNavigate, onOpenProject }: Props) {
         </div>
 
         <p className="ab-p ab-p--lately">
-          Lately I&rsquo;ve been building at the spot where{' '}
+          Lately I&rsquo;ve been building where{' '}
           <span className="ab-underline">
-            tech meets sustainability and health
+            tech meets wellness
             <svg viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
               <path pathLength={1} d="M2 8 C 60 3, 120 10, 180 6 S 260 3, 298 7" />
             </svg>

@@ -15,7 +15,7 @@ export interface CommunityItem {
 
 export const community: CommunityItem[] = [
   {
-    role: 'Sponsorship Director',
+    role: 'Director of Sponsorships',
     org: 'UW Chinese Student Association (UWCSA)',
     location: 'Waterloo, ON',
     date: 'Jan 2026 - Present',
