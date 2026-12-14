@@ -1,9 +1,9 @@
-import shsmLogo from '../components/images/logos/shsmIcon.png'
-import createLogo from '../components/images/logos/createIcon.png'
-import rougeCampsLogo from '../components/images/logos/rougeCampsIcon.png'
-import abDanceLogo from '../components/images/logos/abDanceIcon.png'
-import allianceTkdLogo from '../components/images/logos/allianceTkdIcon.png'
-import uwcsaLogo from '../components/images/logos/uwcsaIcon.png'
+import shsmLogo from '../components/images/logos/shsmIcon.webp'
+import createLogo from '../components/images/logos/createIcon.webp'
+import rougeCampsLogo from '../components/images/logos/rougeCampsIcon.webp'
+import abDanceLogo from '../components/images/logos/abDanceIcon.webp'
+import allianceTkdLogo from '../components/images/logos/allianceTkdIcon.webp'
+import uwcsaLogo from '../components/images/logos/uwcsaIcon.webp'
 
 export interface CommunityItem {
   role: string

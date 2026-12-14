@@ -47,7 +47,7 @@ export default function Passions() {
             onHoverEnd={() => setHovered(h => (h === p.title ? null : h))}
           >
             {p.src ? (
-              <img className="ps-sticker" src={p.src} alt={p.title} draggable={false} />
+              <img loading="lazy" decoding="async" className="ps-sticker" src={p.src} alt={p.title} draggable={false} />
             ) : (
               <span className="ps-sticker ps-emoji" style={{ fontSize: p.width * scale * 0.8 }} role="img" aria-label={p.title}>
                 {p.emoji}

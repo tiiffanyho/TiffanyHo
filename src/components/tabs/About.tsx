@@ -65,7 +65,7 @@ export default function About({ onNavigate, onOpenProject }: Props) {
               <button type="button" key={w.name} className="pc-card ab-pcard" onClick={() => onOpenProject(w.name)} title={w.line.charAt(0).toUpperCase() + w.line.slice(1)}>
                 <div className="pc-media">
                   {p.images?.[0]
-                    ? <img src={p.images[0]} alt={p.imageAlts?.[0] ?? `${p.name} preview`} className="pc-img" />
+                    ? <img loading="lazy" decoding="async" src={p.images[0]} alt={p.imageAlts?.[0] ?? `${p.name} preview`} className="pc-img" />
                     : <div className="pc-placeholder">{p.name[0]}</div>}
                 </div>
                 <div className="ab-pcard-name">{p.name}</div>

@@ -46,7 +46,7 @@ export default function Experience() {
               >
                 <div className="tl-row">
                   <span className="tl-logo">
-                    {item.logo ? <img src={item.logo} alt="" /> : <span aria-hidden="true">{company[0]}</span>}
+                    {item.logo ? <img loading="lazy" decoding="async" src={item.logo} alt="" /> : <span aria-hidden="true">{company[0]}</span>}
                   </span>
                   <div className="tl-info">
                     <div className="tl-role">{item.role}</div>
@@ -125,7 +125,7 @@ export default function Experience() {
         {community.map((item, i) => (
           <div className="community-card" key={i}>
             {item.logo ? (
-              <img className="community-logo" src={item.logo} alt={item.org} />
+              <img loading="lazy" decoding="async" className="community-logo" src={item.logo} alt={item.org} />
             ) : (
               <div className="community-monogram">{item.org[0]}</div>
             )}

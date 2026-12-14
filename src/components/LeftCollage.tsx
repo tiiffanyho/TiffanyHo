@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
-import coffee from './images/collage/coffee.png'
-import nature from './images/collage/nature.png'
-import fashion from './images/collage/fashion.png'
-import fruit from './images/collage/fruit.png'
+import coffee from './images/collage/coffee.webp'
+import nature from './images/collage/nature.webp'
+import fashion from './images/collage/fashion.webp'
+import fruit from './images/collage/fruit.webp'
 
 /**
  * A little sticker collage of things I love, in the spare space of the intro card.

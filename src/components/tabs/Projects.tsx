@@ -141,6 +141,8 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       <div className="pc-media">
         {thumbnail && (
           <img
+            loading="lazy"
+            decoding="async"
             src={thumbnail}
             alt={project.imageAlts?.[0] ?? `${project.name} preview`}
             className={`pc-img ${hovered && (clip || project.video) ? 'pc-img--hidden' : ''}`}
@@ -366,7 +368,7 @@ function PhoneShowcase({ images, name, altFor }: { images: string[]; name: strin
               onHoverStart={() => setActive(i)}
               onHoverEnd={() => setActive(null)}
             >
-              <img src={src} alt={altFor?.(src) ?? `${name} app screen ${i + 1}`} className="app-phone-img" />
+              <img loading="lazy" decoding="async" src={src} alt={altFor?.(src) ?? `${name} app screen ${i + 1}`} className="app-phone-img" />
             </motion.div>
           )
         })}

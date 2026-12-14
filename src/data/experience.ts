@@ -1,9 +1,9 @@
-import textnow from '../components/images/logos/textnowIcon.png'
-import lucullus from '../components/images/logos/lucullusIcon.png'
+import textnow from '../components/images/logos/textnowIcon.webp'
+import lucullus from '../components/images/logos/lucullusIcon.webp'
 import cec from '../components/images/logos/CECIcon.webp'
-import richmedia from '../components/images/logos/richmediaIcon.png'
-import lakeridge from '../components/images/logos/skiLakeridgeIcon.png'
-import uwblueprint from '../components/images/logos/uwblueprintIcon.png'
+import richmedia from '../components/images/logos/richmediaIcon.webp'
+import lakeridge from '../components/images/logos/skiLakeridgeIcon.webp'
+import uwblueprint from '../components/images/logos/uwblueprintIcon.webp'
 
 export interface ExperienceItem {
   date: string

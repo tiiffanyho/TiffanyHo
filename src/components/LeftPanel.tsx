@@ -2,7 +2,7 @@ import StatusBar from './StatusBar'
 import Typewriter from './Typewriter'
 import ExperienceMarquee from './ExperienceMarquee'
 import LeftCollage from './LeftCollage'
-import namePainted from './images/home/name-painted.png'
+import namePainted from './images/home/name-painted.webp'
 import resumePdf from './images/resume/TiffanyHoResume.pdf?url'
 
 export default function LeftPanel() {
